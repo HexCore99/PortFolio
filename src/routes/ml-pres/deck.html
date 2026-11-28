@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Phase 2 · Heart Rate from Face Video</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="/ml-pres/vendor/reveal.css" />
+		<link rel="stylesheet" href="/ml-pres/deck.css" />
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section id="title" aria-labelledby="title-heading" data-timing="15">
+					<div class="slide cover">
+						<!--<p class="phase-label">Phase 2</p>-->
+						<h1 id="title-heading">Heart rate<br />from face video</h1>
+						<p class="cover-subtitle">When can we trust the estimate?</p>
+						<p class="course">Machine learning course project</p>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:00–0:15</strong></p>
+						<div class="script">
+							<p>
+								We’re working on heart rate from face video. We’ve built an estimator. Now we want
+								to know when its reading can be trusted.
+							</p>
+						</div>
+					</aside>
+				</section>
+
+				<section id="main-idea" aria-labelledby="idea-heading" data-timing="25">
+					<div class="slide content">
+						<header class="slide-heading">
+							<h2 id="idea-heading">
+								A video goes in.
+								<p>A heart rate comes out.</p>
+							</h2>
+						</header>
+						<ol
+							class="overview-flow"
+							aria-label="A face video enters the model, which predicts heart rate in beats per minute"
+						>
+							<li>
+								<svg viewBox="0 0 96 78" aria-hidden="true" focusable="false">
+									<rect x="8" y="8" width="80" height="60" rx="7" />
+									<circle cx="48" cy="29" r="8" />
+									<path d="M31 53c2-8 8-13 17-13s15 5 17 13M15 17h8m50 0h8" />
+								</svg>
+								<h3>Face video</h3>
+								<p>Ordinary RGB camera</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 96 78" aria-hidden="true" focusable="false">
+									<path d="M24 22l24 16 24-16M24 55l24-17 24 17M24 22v33m48-33v33" />
+									<circle cx="24" cy="22" r="6" />
+									<circle cx="24" cy="55" r="6" />
+									<circle cx="72" cy="22" r="6" />
+									<circle cx="72" cy="55" r="6" />
+									<circle cx="48" cy="38" r="7" />
+								</svg>
+								<h3>rPPG model</h3>
+								<p>Finds a repeating pulse signal</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 96 78" aria-hidden="true" focusable="false">
+									<path d="M9 43h20l8-10 10 23 10-36 9 23h21" />
+									<path class="axis" d="M9 64h78" />
+								</svg>
+								<h3>Heart rate (HR)</h3>
+								<p>Estimated beats per minute</p>
+							</li>
+						</ol>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:15–0:40</strong></p>
+						<div class="script">
+							<p>
+								Here’s the whole idea. A normal camera records someone’s face. The model looks for
+								tiny, repeating color changes in the video. It uses that pattern to estimate heart
+								rate. A faster pattern means a higher BPM.
+							</p>
+						</div>
+					</aside>
+				</section>
+
+				<section
+					id="measurement-options"
+					aria-labelledby="options-heading"
+					data-timing="5"
+					data-auto-animate
+					data-auto-animate-id="options"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide question-only">
+						<header class="slide-heading">
+							<h2 id="options-heading" data-id="options-title">What options do we have?</h2>
+						</header>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:40–0:45</strong></p>
+						<div class="script">
+							<p>What options do we have today?</p>
+						</div>
+					</aside>
+				</section>
+
+				<section
+					id="measurement-options-list"
+					aria-labelledby="options-list-heading"
+					data-timing="8"
+					data-auto-animate
+					data-auto-animate-id="options"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide question-answer">
+						<header class="slide-heading">
+							<h2 id="options-list-heading" data-id="options-title">What options do we have?</h2>
+						</header>
+						<ul class="question-points option-points">
+							<li>ECG</li>
+							<li>Pulse oximeter</li>
+						</ul>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:45–0:53</strong></p>
+						<div class="script">
+							<p>Two common options are an ECG and a pulse oximeter.</p>
+						</div>
+					</aside>
+				</section>
+
+				<section
+					id="why"
+					aria-labelledby="why-heading"
+					data-timing="5"
+					data-auto-animate
+					data-auto-animate-id="why"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide question-only why-question">
+						<header class="slide-heading">
+							<h2 id="why-heading" data-id="why-title">
+								Why estimate heart rate<br />from facial video?
+							</h2>
+						</header>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:53–0:58</strong></p>
+						<div class="script">
+							<p>So why estimate heart rate from facial video?</p>
+						</div>
+					</aside>
+				</section>
+
+				<section
+					id="why-reasons"
+					aria-labelledby="why-reasons-heading"
+					data-timing="17"
+					data-auto-animate
+					data-auto-animate-id="why"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide question-answer why-question">
+						<header class="slide-heading">
+							<h2 id="why-reasons-heading" data-id="why-title">
+								Why estimate heart rate<br />from facial video?
+							</h2>
+						</header>
+						<ul class="question-points reason-points">
+							<li>ECG machines and pulse oximeters aren’t available in every home.</li>
+							<li class="fragment fade-up">
+								Many people already have a smartphone with a decent camera.
+							</li>
+						</ul>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>0:58–1:15</strong></p>
+						<div class="script">
+							<p>ECG machines and pulse oximeters aren’t available in every home.</p>
+							<p>
+								<em>[Next click]</em> Many people already have a smartphone with a decent camera.
+							</p>
+						</div>
+					</aside>
+				</section>
+
+				<section id="research-gaps" aria-labelledby="gap-heading" data-timing="33">
+					<div class="slide content">
+						<header class="slide-heading">
+							<h2 id="gap-heading">Research gaps</h2>
+						</header>
+						<dl class="gap-list">
+							<div>
+								<dt>Motion and lighting</dt>
+								<dd>
+									Head movement and changing light can create a stronger signal than the pulse.
+								</dd>
+							</div>
+							<div>
+								<dt>Cross-dataset performance</dt>
+								<dd>
+									Accuracy can change with the recording setup, camera, and people in the video.
+								</dd>
+							</div>
+							<div class="selected-gap">
+								<dt>Reliability of individual readings</dt>
+								<dd>An average error can hide individual BPM estimates that are far off.</dd>
+							</div>
+						</dl>
+						<p class="reference-links">
+							<a href="https://arxiv.org/abs/2305.15199">Vance et al., 2023</a
+							><a href="https://link.springer.com/article/10.1007/s10916-026-02412-2"
+								>Arevalillo-Herráez et al., 2026</a
+							>
+						</p>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>1:15–1:48</strong></p>
+						<div class="script">
+							<p>
+								We found three challenges. Motion and lighting can hide the pulse or create a false
+								rhythm. Performance can drop on another dataset. Average error tells us little about
+								whether a specific reading is trustworthy. Earlier work has used motion to score
+								confidence. We’re testing whether our pulse candidates add evidence about which
+								readings to flag.
+							</p>
+						</div>
+						<p class="source">
+							Prior work ·
+							<a href="https://arxiv.org/abs/2305.15199">Cross-dataset rPPG generalization</a>
+							and
+							<a href="https://link.springer.com/article/10.1007/s10916-026-02412-2"
+								>Motion-based confidence scores</a
+							>.
+						</p>
+					</aside>
+				</section>
+
+				<section id="gap-title" aria-labelledby="selected-gap-heading" data-timing="14">
+					<div class="slide question-slide question-only">
+						<header class="slide-heading">
+							<h2 id="selected-gap-heading">Reliability of individual readings</h2>
+						</header>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>1:48–2:02</strong></p>
+						<div class="script">
+							<p>
+								We chose reliability of individual readings. How can we improve it? First, let’s see
+								how our model works.
+							</p>
+						</div>
+					</aside>
+				</section>
+
+				<section id="current-model" aria-labelledby="current-model-heading" data-timing="34">
+					<div class="slide content estimator">
+						<header class="slide-heading">
+							<h2 id="current-model-heading">How our model works</h2>
+						</header>
+						<svg
+							class="estimator-symbols"
+							width="0"
+							height="0"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<defs>
+								<g id="estimator-face">
+									<path
+										class="face-shape"
+										d="M75 22c-16 0-28 12-28 31v14c0 18 13 34 28 34s28-16 28-34V53c0-19-12-31-28-31Z"
+									/>
+									<path
+										d="M48 54c9-3 18-9 23-17 8 10 20 16 31 17M56 62h8m22 0h8m-20 1-3 12h5m-9 9c5 3 11 3 16 0"
+									/>
+								</g>
+							</defs>
+						</svg>
+						<ol
+							class="estimator-flow"
+							aria-label="Face video, face detection, color extraction, pulse candidates, candidate scoring and blending, then heart rate estimation"
+						>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<rect x="13" y="10" width="124" height="108" rx="12" />
+									<use href="#estimator-face" />
+									<circle class="mark-fill" cx="119" cy="27" r="4" />
+								</svg>
+								<h3>Face video</h3>
+								<p>Frames from an ordinary camera.</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<use href="#estimator-face" />
+									<path class="mark" d="M37 41V18h22m32 0h22v23m0 44v23H91m-32 0H37V85" />
+								</svg>
+								<h3>Detect the face</h3>
+								<p>Pretrained YuNet locates the face for tracking.</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<use href="#estimator-face" />
+									<rect class="region" x="59" y="42" width="32" height="11" rx="3" />
+									<rect class="region" x="51" y="68" width="17" height="12" rx="3" />
+									<rect class="region" x="82" y="68" width="17" height="12" rx="3" />
+								</svg>
+								<h3>Extract color</h3>
+								<p>Average RGB color in 29 face regions.</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<path class="soft" d="M15 38h120M15 64h120M15 90h120" />
+									<path
+										d="M15 38c8 0 10-12 18-12s10 24 18 24 10-24 18-24 10 24 18 24 10-24 18-24 10 24 18 24c4 0 8-5 12-12"
+									/>
+									<path
+										class="mark"
+										d="M15 64c8 0 12 10 20 10s12-20 20-20 12 20 20 20 12-20 20-20 12 20 20 20 12-10 20-10"
+									/>
+									<path
+										d="M15 90c8 0 9-8 17-8s9 16 17 16 9-16 17-16 9 16 17 16 9-16 17-16 9 16 17 16 10-8 18-8"
+									/>
+								</svg>
+								<h3>Find pulses</h3>
+								<p>GREEN, POS,<br />CHROM, LGI, OMIT<br />Up to 145 candidates.</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<path class="soft" d="M19 101h112" />
+									<rect x="25" y="71" width="16" height="22" rx="3" />
+									<rect x="53" y="54" width="16" height="39" rx="3" />
+									<rect class="mark-fill" x="81" y="26" width="16" height="67" rx="3" />
+									<rect x="109" y="63" width="16" height="30" rx="3" />
+								</svg>
+								<h3>Score &amp; blend</h3>
+								<p>LightGBM scores the signals. Blend the top 15.</p>
+							</li>
+							<li>
+								<svg viewBox="0 0 150 128" aria-hidden="true" focusable="false">
+									<path class="soft" d="M16 27v75h119M16 51h119m-119 25h119" />
+									<path d="M23 82c10 2 18-12 28-16 11-4 17 6 27 2s15-17 25-20 16 5 29-7" />
+									<circle class="mark-fill" cx="132" cy="41" r="4" />
+								</svg>
+								<h3>Estimate BPM</h3>
+								<p>Track heart rate across consecutive windows.</p>
+							</li>
+						</ol>
+						<p class="estimator-timing">
+							Analyze <strong>10-second windows</strong> and estimate BPM every
+							<strong>2 seconds</strong> when the video is usable.
+						</p>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>2:02–2:36</strong></p>
+						<div class="script">
+							<p>
+								YuNet, an existing face detector, finds the face. We follow it and measure color in
+								twenty-nine regions, including the forehead and cheeks. Five methods turn those
+								color changes into possible pulse signals. LightGBM scores them, and we blend the
+								top fifteen. A tracker uses nearby windows to estimate a heart rate every two
+								seconds.
+							</p>
+						</div>
+						<p class="source">
+							Project record · README_TRAINING.md, sections 3–7. The regional sketch highlights the
+							forehead and cheeks. The full model also covers the whole-skin region and a
+							five-by-five grid. The blend combines frequency spectra.
+						</p>
+					</aside>
+				</section>
+
+				<section
+					id="reliability-example"
+					aria-labelledby="reliability-example-heading"
+					data-timing="18"
+					data-auto-animate
+					data-auto-animate-id="reliability-approach"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide">
+						<header class="slide-heading">
+							<h2 id="reliability-example-heading" data-id="reliability-problem">
+								Reliability of individual readings
+							</h2>
+						</header>
+						<div class="reading-example">
+							<p>Your heart rate is <strong>72 BPM</strong>.</p>
+							<p>
+								Your nods make several top signals suggest
+								<strong>90 BPM</strong>.
+							</p>
+							<p>
+								The model shows
+								<strong class="example-estimate">90 BPM</strong>.
+							</p>
+							<p class="example-question">How could the model know to flag that reading?</p>
+						</div>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>2:36–2:54</strong></p>
+						<div class="script">
+							<p>
+								Imagine your heart rate is seventy-two. You nod in rhythm, and several of the top
+								pulse candidates pick up that motion at ninety. The model shows ninety. How could it
+								know to flag that reading?
+							</p>
+						</div>
+					</aside>
+				</section>
+
+				<section
+					id="pipeline"
+					aria-labelledby="pipeline-heading"
+					data-timing="47"
+					data-auto-animate
+					data-auto-animate-id="reliability-approach"
+					data-auto-animate-duration="1.25"
+					data-auto-animate-easing="ease-in-out"
+				>
+					<div class="slide question-slide">
+						<header class="slide-heading">
+							<h2 id="pipeline-heading" data-id="reliability-problem">
+								Reliability of individual readings
+							</h2>
+						</header>
+						<div class="reading-approach">
+							<h3>Proposed approach</h3>
+							<ul class="fragment fade-up">
+								<li>Look for warning signs</li>
+								<li>Score the reading</li>
+								<li>Flag uncertain readings</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>2:54–3:41</strong></p>
+						<div class="script">
+							<p>We’ll add a confidence check after the model estimates BPM.</p>
+							<p>
+								<em>[Next click]</em> First, we’ll look for head movement and pulse signals that
+								disagree or suggest two different rates. Then we’ll use those clues to score the
+								final BPM. If the score falls below a cutoff, we’ll show “Low confidence.”
+							</p>
+							<p>
+								We’ll pilot the check on UBFC and fix the rule before testing on PURE. We’ll compare
+								motion alone with motion plus pulse clues. If both keep ninety percent of readings,
+								we’ll count which leaves fewer large errors.
+							</p>
+						</div>
+						<p class="source">
+							UBFC baseline · 10 of 1,162 readings were more than 5 BPM off. The largest error was
+							22.5 BPM.
+						</p>
+						<p class="source">
+							UBFC results · outputs/bts_rppg_comparison/ubfc/predictions.csv. Planned external
+							dataset ·
+							<a
+								href="https://www.tu-ilmenau.de/neurob/data-sets-code/pulse-rate-detection-dataset-pure"
+								>PURE recordings and motion conditions</a
+							>.
+						</p>
+					</aside>
+				</section>
+
+				<!--<section
+                    id="current-status"
+                    aria-labelledby="results-heading"
+                    data-timing="45"
+                >
+                    <div class="slide content">
+                        <header class="slide-heading">
+                            <h2 id="results-heading">Datasets and results</h2>
+                        </header>
+                        <div class="results-layout">
+                            <table
+                                class="dataset-results"
+                                aria-labelledby="results-heading"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Dataset</th>
+                                        <th scope="col">Videos used</th>
+                                        <th scope="col">
+                                            Mean absolute error (BPM)
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">MCD-rPPG (training)</th>
+                                        <td>3,571</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">UBFC-rPPG Dataset 1</th>
+                                        <td>8</td>
+                                        <td>0.82</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">UBFC-rPPG Dataset 2</th>
+                                        <td>42</td>
+                                        <td>0.84</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <aside class="notes">
+                        <p class="cue"><strong>3:41–4:26</strong></p>
+                        <div class="script">
+                            <p>
+                                We trained on three thousand five hundred and
+                                seventy-one MCD-rPPG videos. Mean absolute error
+                                tells us how far our estimates were from the
+                                finger sensor readings on average. On UBFC
+                                Dataset One, it was zero point eight two BPM
+                                across eight recordings. That result is
+                                preliminary because we assumed the video and
+                                sensor started together. On Dataset Two, it was
+                                zero point eight four BPM across forty-two
+                                videos. Our next step is to test whether the
+                                confidence check catches occasional large
+                                errors.
+                            </p>
+                        </div>
+                        <p class="source">
+                            Project records ·
+                            outputs/mcd_full_ubfc/training.json (MCD-rPPG),
+                            outputs/mcd_full_ubfc_dataset1_local/metrics.json
+                            (279 scored windows), and
+                            outputs/mcd_full_ubfc/metrics.json (1,162 scored
+                            windows). Scores use the candidate judge.
+                        </p>
+                    </aside>
+                </section>-->
+				<section id="thank-you" aria-labelledby="thank-you-heading" data-timing="4">
+					<div class="slide question-slide question-only">
+						<header class="slide-heading">
+							<h2 id="thank-you-heading">Thank you</h2>
+						</header>
+					</div>
+					<aside class="notes">
+						<p class="cue"><strong>4:26–4:30</strong></p>
+						<div class="script"><p>Thank you.</p></div>
+					</aside>
+				</section>
+			</div>
+		</div>
+		<script src="/ml-pres/vendor/reveal.js"></script>
+		<script src="/ml-pres/vendor/plugin/notes.js"></script>
+		<script>
+			Reveal.initialize({
+				width: 1280,
+				height: 720,
+				margin: 0,
+				center: false,
+				maxScale: 2,
+				controls: true,
+				controlsLayout: 'bottom-right',
+				controlsTutorial: false,
+				hash: true,
+				slideNumber: 'c/t',
+				progress: true,
+				transition: 'slide',
+				transitionSpeed: 'default',
+				backgroundTransition: 'fade',
+				totalTime: 270,
+				plugins: [RevealNotes]
+			});
+		</script>
+	</body>
+</html>
