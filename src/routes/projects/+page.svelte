@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import PageMetadata from '#lib/components/PageMetadata.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import { projects } from '#lib/data/portfolio.js';
 </script>
 
-<svelte:head>
-	<title>Other Projects — Siabul Hassan</title>
-	<meta name="description" content="Explore more projects by Siabul Hassan." />
-</svelte:head>
+<PageMetadata
+	title="Other Projects — Siabul Hassan"
+	description="Explore more projects by Siabul Hassan, including C++, graphics and game development projects."
+	path="/projects/"
+/>
 
 <main class="container section">
 	<a class="button button-secondary" href={resolve('/#work')}>← Back to Top Work</a>

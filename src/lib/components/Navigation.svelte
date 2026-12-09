@@ -53,13 +53,11 @@
 <svelte:window onkeydown={closeMenu} />
 <header class="site-header">
 	<div class="nav-inner container">
-		<a
-			class="brand"
-			href="#top"
-			aria-label="Siabul Hassan, back to top"
-			onclick={() => (open = false)}
-			><span class="brand-symbol">sh.</span><span class="brand-name">Siabul Hassan</span></a
-		>
+		<a class="brand" href="#top" onclick={() => (open = false)}>
+			<span class="brand-symbol">sh.</span>
+			<span class="brand-name">Siabul Hassan</span>
+			<span class="sr-only">(back to top)</span>
+		</a>
 		<NeoButton
 			elevation={0}
 			hover={0}
@@ -90,7 +88,7 @@
 				active={0}
 				scale={false}
 				href={'mailto:' + profile.email}
-				aria-label="Email Siabul Hassan"
+				aria-label="Email me (Siabul Hassan)"
 				><span>Email me</span><Icon name="arrow" size={17} /></NeoButton
 			>
 			<ThemeToggle />

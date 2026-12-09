@@ -1,8 +1,10 @@
-"""Generate the public resume. Requires reportlab and pypdf; run from any directory."""
+"""Generate the public resume and browser previews. Requires ReportLab, pypdf, Pillow and Poppler."""
 
 from pathlib import Path
 from shutil import copyfile
+from subprocess import run
 
+from PIL import Image
 from pypdf import PdfReader
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -19,7 +21,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output/pdf/siabul-hassan-resume.pdf"
 PUBLIC = ROOT / "static/resume/Siabul-Hassan-Resume.pdf"
-LEGACY_PUBLIC = ROOT / "static/siabul-hassan-resume.pdf"
+PREVIEW = PUBLIC.with_suffix(".png")
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 INK = colors.HexColor("#172b40")
 TEXT = colors.HexColor("#28333e")
@@ -127,7 +129,7 @@ story = [
         "contact",
     ),
     p(
-        '<link href="https://github.com/HexCore99/">github.com/HexCore99</link> | <link href="https://www.linkedin.com/in/siabul-hassan/">linkedin.com/in/siabul-hassan</link> | Portfolio: <link href="https://siabulhassan.xyz/">siabulhassan.xyz</link>',
+        '<link href="https://github.com/HexCore99/">github.com/HexCore99</link> | <link href="https://www.linkedin.com/in/siabul-hassan/">linkedin.com/in/siabul-hassan</link> | Portfolio: <link href="https://siabulhassan.com/">siabulhassan.com</link>',
         "contact",
     ),
     Spacer(1, 10),
@@ -222,10 +224,17 @@ for required in [
     "Neural Movie Recommender",
     "1572-923076",
     "HexSolve",
-    "siabulhassan.xyz",
+    "siabulhassan.com",
 ]:
     assert required in text, required
+preview = OUTPUT.with_suffix(".png")
+run(
+    ["pdftoppm", "-scale-to", "2200", "-singlefile", "-png", str(OUTPUT), str(preview.with_suffix(""))],
+    check=True,
+)
+with Image.open(preview) as image:
+    image.save(PUBLIC.with_suffix(".webp"), lossless=True, method=6)
+copyfile(preview, PREVIEW)
 copyfile(OUTPUT, PUBLIC)
-copyfile(OUTPUT, LEGACY_PUBLIC)
 print(f"Created one-page resume: {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
 print(f"Public copy: {PUBLIC}")

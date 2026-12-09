@@ -190,6 +190,7 @@
 		display: grid;
 		place-content: center;
 		background: var(--coral);
+		color: var(--on-bright);
 		border: 1.5px solid var(--ink);
 		border-radius: 24px;
 		box-shadow: 5px 6px 0 var(--ink);

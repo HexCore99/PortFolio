@@ -59,12 +59,13 @@
 	</div>
 	<div class="footer-band">
 		<div class="footer-signature container">
-			<a class="footer-identity" href="#top" aria-label="Siabul Hassan, back to top">
+			<a class="footer-identity" href="#top">
 				<span class="footer-mark" aria-hidden="true">sh.</span>
 				<span class="identity-copy">
 					<strong>Siabul Hassan</strong>
 					<small>Building useful software.</small>
 				</span>
+				<span class="sr-only">(back to top)</span>
 			</a>
 			<div class="footer-meta">
 				<span class="signature-copyright">© {new Date().getFullYear()}</span>
@@ -129,6 +130,7 @@
 		color: var(--blue);
 	}
 	.contact-bottom {
+		--resume-action-color: var(--contact-muted);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;

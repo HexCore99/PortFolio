@@ -8,34 +8,15 @@
 	import ExperienceBlock from '#lib/components/ExperienceBlock.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import { projects } from '#lib/data/portfolio.js';
-	import { asset, resolve } from '$app/paths';
+	import PageMetadata from '#lib/components/PageMetadata.svelte';
+	import { resolve } from '$app/paths';
 	const description =
 		'Siabul Hassan builds practical software across web, desktop, and systems. Explore Taskora, WhoLocks, full-stack applications, and C++ projects.';
 </script>
 
+<PageMetadata title="Siabul Hassan — Software Engineer" {description} path="/" />
 <svelte:head>
-	<title>Siabul Hassan — Software Engineer</title>
-	<meta name="description" content={description} />
 	<meta name="theme-color" content="#f6f3ea" />
-	<meta property="og:title" content="Siabul Hassan — Software Engineer" />
-	<meta property="og:description" content={description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:locale" content="en_US" />
-	<meta property="og:image" content={asset('social-preview.png')} />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
-	<meta
-		property="og:image:alt"
-		content="Siabul Hassan — Software Developer. Building useful software across web, desktop, and systems."
-	/>
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Siabul Hassan — Software Engineer" />
-	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={asset('social-preview.png')} />
-	<meta
-		name="twitter:image:alt"
-		content="Siabul Hassan — Software Developer. Building useful software across web, desktop, and systems."
-	/>
 </svelte:head>
 
 <div id="top"></div>
@@ -56,7 +37,11 @@
 						/>{/each}
 				</div>
 				<div class="view-more">
-					<a class="button button-primary" href={resolve('projects/')} aria-label="View More projects">View More</a>
+					<a
+						class="button button-primary"
+						href={resolve('projects/')}
+						aria-label="View More projects">View More</a
+					>
 				</div>
 			</div>
 		</div>

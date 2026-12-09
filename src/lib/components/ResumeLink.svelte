@@ -33,12 +33,15 @@
 			<form method="dialog"><button class="button button-secondary">Close</button></form>
 		</header>
 		<div class="preview">
-			<img
-				src={asset('resume/Siabul-Hassan-Resume.png')}
-				width="1556"
-				height="2200"
-				alt="Siabul Hassan’s one-page software developer résumé"
-			/>
+			<picture>
+				<source srcset={asset('resume/Siabul-Hassan-Resume.webp')} type="image/webp" />
+				<img
+					src={asset('resume/Siabul-Hassan-Resume.png')}
+					width="1556"
+					height="2200"
+					alt="Siabul Hassan’s one-page software developer résumé"
+				/>
+			</picture>
 		</div>
 	</dialog>
 {/if}
@@ -98,7 +101,7 @@
 		padding: 0;
 		background: transparent;
 		border: 0;
-		color: var(--muted);
+		color: var(--resume-action-color, var(--muted));
 		font: 600 13px/1.3 var(--mono);
 		text-decoration: underline;
 		text-decoration-color: var(--line-strong);
