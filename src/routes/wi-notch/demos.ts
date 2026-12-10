@@ -18,8 +18,7 @@ export const features = [
 	'Media & volume',
 	'Notifications',
 	'Pomodoro',
-	'Prayer times',
-	'Customization'
+	'Prayer times'
 ] as const;
 type Feature = (typeof features)[number];
 
@@ -170,47 +169,5 @@ export const demos = [
 		'prayer-reminder-settings',
 		'Reminder settings',
 		'Choose a reminder ten minutes before prayer or when the prayer period begins.'
-	),
-	demo(
-		'Customization',
-		'page-order-settings',
-		'Page order',
-		'Reorder or hide Music, Prayer Times, and Pomodoro in General settings.'
-	),
-	demo(
-		'Customization',
-		'appearance-preview',
-		'Appearance preview',
-		'See how background and corner settings change the look of the notch.'
-	),
-	demo(
-		'Customization',
-		'appearance-settings',
-		'Appearance settings',
-		'Choose the notch background and adjust its corner rounding in Settings.'
-	),
-	demo(
-		'Customization',
-		'display-position',
-		'Display position',
-		'See the notch move when you adjust its vertical position.'
-	),
-	demo(
-		'Customization',
-		'display-settings',
-		'Display settings',
-		'Choose which monitor shows the notch and adjust its distance from the top edge.'
-	),
-	demo(
-		'Customization',
-		'animation-settings',
-		'Animation settings',
-		'Set separate durations for when the notch expands and shrinks.'
-	),
-	demo(
-		'Customization',
-		'animation-timing',
-		'Animation timing',
-		'Watch how the timing settings change the notch’s expansion and shrink animations.'
 	)
 ];
