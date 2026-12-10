@@ -22,6 +22,7 @@
 	let request = 0;
 	let reducedMotion = $state(false);
 	let playing = $state(false);
+	let muted = $state(true);
 	let failed = $state(false);
 
 	function currentVideo() {
@@ -202,7 +203,7 @@
 										data-front={isFront ? '' : undefined}
 										aria-hidden="true"
 										preload="auto"
-										muted
+										{muted}
 										playsinline
 										loop
 										onloadeddata={(event) => showReadyClip(clip, event.currentTarget)}
@@ -224,6 +225,15 @@
 									<button type="button" onclick={() => selectDemo(demoIndex)}>Retry</button>
 								{:else}
 									<span class="sr-only" role="status">{pending ? 'Loading…' : ''}</span>
+									{#if selected.hasAudio}
+										<button
+											type="button"
+											onclick={() => (muted = !muted)}
+											disabled={pending !== null}
+										>
+											{muted ? 'Unmute' : 'Mute'}
+										</button>
+									{/if}
 									<button type="button" onclick={togglePlayback} disabled={pending !== null}>
 										<span class="playback-icon" class:paused={!playing} aria-hidden="true"></span>
 										{playing ? 'Pause' : 'Play'}

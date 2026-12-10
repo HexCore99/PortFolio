@@ -272,7 +272,9 @@ body:has(.wi-notch-page) {
 
 .playback {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
+	justify-content: flex-end;
 	gap: 12px;
 	color: var(--secondary-text);
 	font-size: 0.8125rem;

@@ -10,6 +10,7 @@ type Demo = {
 	label: string;
 	description: string;
 	path: DemoPath;
+	hasAudio: boolean;
 };
 
 export const features = [
@@ -22,8 +23,25 @@ export const features = [
 ] as const;
 type Feature = (typeof features)[number];
 
+const audioDemos: ReadonlySet<DemoId> = new Set([
+	'visualizer-synced',
+	'notification-preview',
+	'notification-sounds',
+	'pomodoro-reminder',
+	'pomodoro-break-progress',
+	'pomodoro-cycle-reset',
+	'prayer-reminders'
+]);
+
 function demo(feature: Feature, id: DemoId, label: string, description: string): Demo {
-	return { feature, id, label, description, path: `wi-notch/demos/${id}.mp4` };
+	return {
+		feature,
+		id,
+		label,
+		description,
+		path: `wi-notch/demos/${id}.mp4`,
+		hasAudio: audioDemos.has(id)
+	};
 }
 
 export const demos = [
@@ -85,7 +103,7 @@ export const demos = [
 		'Notifications',
 		'notification-center',
 		'Notification center',
-		'Open the bell to browse, open, and dismiss Windows notifications.'
+		'Open the bell to browse notifications, dismiss them individually, or select Clear all.'
 	),
 	demo(
 		'Notifications',
@@ -121,13 +139,13 @@ export const demos = [
 		'Pomodoro',
 		'pomodoro-break-progress',
 		'Break progress',
-		'Track short breaks between focus sessions using the progress dots.'
+		'Follow the progress dots through short breaks between focus sessions.'
 	),
 	demo(
 		'Pomodoro',
 		'pomodoro-cycle-reset',
 		'Cycle reset',
-		'See the focus cycle reset after the fourth round.'
+		'See the focus cycle reset for a long break after the fourth round.'
 	),
 	demo(
 		'Prayer times',
@@ -155,14 +173,44 @@ export const demos = [
 	),
 	demo(
 		'Customization',
+		'page-order-settings',
+		'Page order',
+		'Reorder or hide Music, Prayer Times, and Pomodoro in General settings.'
+	),
+	demo(
+		'Customization',
 		'appearance-preview',
 		'Appearance preview',
 		'See how background and corner settings change the look of the notch.'
 	),
 	demo(
 		'Customization',
+		'appearance-settings',
+		'Appearance settings',
+		'Choose the notch background and adjust its corner rounding in Settings.'
+	),
+	demo(
+		'Customization',
 		'display-position',
 		'Display position',
 		'See the notch move when you adjust its vertical position.'
+	),
+	demo(
+		'Customization',
+		'display-settings',
+		'Display settings',
+		'Choose which monitor shows the notch and adjust its distance from the top edge.'
+	),
+	demo(
+		'Customization',
+		'animation-settings',
+		'Animation settings',
+		'Set separate durations for when the notch expands and shrinks.'
+	),
+	demo(
+		'Customization',
+		'animation-timing',
+		'Animation timing',
+		'Watch how the timing settings change the notch’s expansion and shrink animations.'
 	)
 ];
