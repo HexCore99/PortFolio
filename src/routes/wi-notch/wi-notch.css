@@ -172,11 +172,7 @@ body:has(.wi-notch-page) {
 	scroll-margin-top: 0;
 }
 
-.gallery-heading {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 14px;
+#gallery-title {
 	margin-bottom: 17px;
 }
 
@@ -186,14 +182,9 @@ body:has(.wi-notch-page) {
 	letter-spacing: -0.035em;
 }
 
-.gallery-heading p,
 .notch-install p {
 	color: var(--secondary-text);
 	font-size: 0.875rem;
-}
-
-.gallery-heading p {
-	flex: none;
 }
 
 .gallery-shell {
@@ -285,10 +276,6 @@ body:has(.wi-notch-page) {
 	gap: 12px;
 	color: var(--secondary-text);
 	font-size: 0.8125rem;
-}
-
-.playback-status {
-	white-space: nowrap;
 }
 
 .playback button {
@@ -402,9 +389,7 @@ body:has(.wi-notch-page) {
 	}
 
 	.playback {
-		justify-content: space-between;
-		width: 100%;
-		min-height: 38px;
+		margin-left: auto;
 	}
 
 	.feature-row,

@@ -161,38 +161,8 @@ export const demos = [
 	),
 	demo(
 		'Customization',
-		'appearance-settings',
-		'Appearance settings',
-		'Adjust the notch’s background and corners in Settings.'
-	),
-	demo(
-		'Customization',
-		'page-order-settings',
-		'Page order',
-		'Reorder or hide Music, Prayer Times, and Pomodoro.'
-	),
-	demo(
-		'Customization',
-		'animation-timing',
-		'Animation timing',
-		'See the notch expand and shrink with adjusted timing.'
-	),
-	demo(
-		'Customization',
-		'animation-settings',
-		'Animation settings',
-		'Set separate durations for expanding and shrinking the notch.'
-	),
-	demo(
-		'Customization',
 		'display-position',
 		'Display position',
 		'See the notch move when you adjust its vertical position.'
-	),
-	demo(
-		'Customization',
-		'display-settings',
-		'Display settings',
-		'Choose which monitor shows the notch and adjust its position.'
 	)
 ];

@@ -112,7 +112,7 @@
 	<title>wi-notch — A desktop notch for Windows 11</title>
 	<meta
 		name="description"
-		content="Explore wi-notch, a Windows 11 desktop overlay for media, notifications, prayer times, and Pomodoro. Watch 28 recordings and download the portable app."
+		content="Explore wi-notch, a Windows 11 desktop overlay for media, notifications, prayer times, and Pomodoro. Watch the demos and download the portable app."
 	/>
 	<link rel="canonical" href="https://siabulhassan.com/wi-notch/" />
 	<meta name="theme-color" content="#0e1420" />
@@ -164,10 +164,7 @@
 		</section>
 
 		<section id="demos" class="notch-gallery" aria-labelledby="gallery-title">
-			<div class="gallery-heading">
-				<h2 id="gallery-title">Demo gallery</h2>
-				<p>{demos.length} recordings</p>
-			</div>
+			<h2 id="gallery-title">Demo gallery</h2>
 
 			<div class="gallery-shell">
 				<div class="feature-row">
@@ -226,9 +223,7 @@
 									<span role="status">Couldn’t load the recording.</span>
 									<button type="button" onclick={() => selectDemo(demoIndex)}>Retry</button>
 								{:else}
-									<span class="playback-status" role="status"
-										>{pending ? 'Loading…' : 'Muted · Loops'}</span
-									>
+									<span class="sr-only" role="status">{pending ? 'Loading…' : ''}</span>
 									<button type="button" onclick={togglePlayback} disabled={pending !== null}>
 										<span class="playback-icon" class:paused={!playing} aria-hidden="true"></span>
 										{playing ? 'Pause' : 'Play'}
