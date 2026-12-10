@@ -1,0 +1,414 @@
+html:has(.wi-notch-page) {
+	background: #0e1420;
+	color-scheme: dark;
+	scroll-padding-top: 24px;
+}
+
+body:has(.wi-notch-page) {
+	padding-top: env(safe-area-inset-top, 0px);
+	background: #0e1420;
+}
+
+.wi-notch-page {
+	--wn-line: #2a364e;
+	--secondary-text: #b5c2d8;
+	--wn-accent: #a7c8ff;
+	min-height: 100svh;
+	background: radial-gradient(ellipse 820px 420px at 82% 7%, #202d4a 0%, transparent 100%), #0e1420;
+	color: #f1f5fc;
+	font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+}
+
+.wi-notch-page :focus-visible {
+	outline-color: var(--wn-accent);
+}
+
+.wi-notch-page ::selection {
+	background: var(--wn-accent);
+	color: #121c30;
+}
+
+.wn-width {
+	width: min(1120px, calc(100% - 80px));
+	margin-inline: auto;
+}
+
+.notch-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 68px;
+	border-bottom: 1px solid var(--wn-line);
+}
+
+.notch-header a {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	text-decoration: none;
+}
+
+.notch-brand {
+	font-weight: 650;
+}
+
+.notch-mark {
+	display: grid;
+	width: 25px;
+	height: 20px;
+	place-items: start center;
+	overflow: hidden;
+	border: 1px solid #829fd3;
+	border-radius: 5px;
+	background: #2a3c5e;
+}
+
+.notch-mark span {
+	width: 13px;
+	height: 6px;
+	background: #a7c8ff;
+	border-radius: 0 0 4px 4px;
+}
+
+.portfolio-link {
+	color: var(--secondary-text);
+	font-size: 0.875rem;
+}
+
+.portfolio-link:hover,
+.install-links a:hover {
+	color: white;
+}
+
+.notch-hero {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	gap: clamp(28px, 5vw, 76px);
+	padding-block: clamp(52px, 7vw, 96px);
+}
+
+.notch-hero h1 {
+	font-size: clamp(3.85rem, 8vw, 7rem);
+	font-weight: 700;
+	letter-spacing: -0.075em;
+	line-height: 0.98;
+}
+
+.hero-lead {
+	max-width: 46ch;
+	margin-top: 22px;
+	color: var(--secondary-text);
+	font-size: clamp(1rem, 2vw, 1.2rem);
+	line-height: 1.6;
+}
+
+.notch-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 28px;
+}
+
+.notch-actions a {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 9px;
+	min-height: 46px;
+	padding: 9px 14px;
+	border: 1px solid var(--wn-line);
+	border-radius: 7px;
+	font-size: 0.93rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.notch-actions .download-link {
+	border-color: #b9d0ff;
+	background: #a9c7ff;
+	color: #10213c;
+}
+
+.notch-actions .download-link:hover {
+	background: #c2d7ff;
+}
+
+.windows-mark {
+	width: 14px;
+	height: 14px;
+	background:
+		linear-gradient(90deg, transparent 45%, #a9c7ff 45% 55%, transparent 55%),
+		linear-gradient(transparent 45%, #a9c7ff 45% 55%, transparent 55%), currentColor;
+}
+
+.demo-jump {
+	background: #1b263b;
+}
+
+.demo-jump:hover {
+	background: #273650;
+}
+
+.hero-capture {
+	overflow: hidden;
+	padding: 6px;
+	border: 1px solid #455677;
+	border-radius: 17px;
+	background: #1a2438;
+	box-shadow:
+		0 20px 60px #080c1670,
+		0 0 45px #658ce521;
+}
+
+.hero-capture img {
+	width: 100%;
+	height: auto;
+	border-radius: 11px;
+}
+
+.notch-gallery#demos {
+	scroll-margin-top: 0;
+}
+
+.gallery-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 14px;
+	margin-bottom: 17px;
+}
+
+.wi-notch-page h2 {
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 650;
+	letter-spacing: -0.035em;
+}
+
+.gallery-heading p,
+.notch-install p {
+	color: var(--secondary-text);
+	font-size: 0.875rem;
+}
+
+.gallery-heading p {
+	flex: none;
+}
+
+.gallery-shell {
+	overflow: hidden;
+	border: 1px solid var(--wn-line);
+	border-radius: 13px;
+	background: #151e2e;
+	box-shadow: 0 14px 40px #070b1370;
+}
+
+.feature-row,
+.demo-row {
+	padding-inline: 10px;
+	border-bottom: 1px solid var(--wn-line);
+}
+
+.demo-row {
+	background: #111a2a;
+}
+
+.notch-player {
+	margin: 0;
+}
+
+.player-stage {
+	position: relative;
+	height: clamp(230px, 42vw, 460px);
+	overflow: hidden;
+	background: #0b111b;
+}
+
+.video-layer {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(ellipse at 50% 38%, #1a2639, #0b111b 83%);
+}
+
+.video-layer video {
+	display: block;
+	width: min(100%, 800px);
+	height: 100%;
+	min-height: 0;
+	object-fit: contain;
+}
+
+.video-layer.waiting {
+	opacity: 0;
+}
+
+.video-layer.arriving {
+	animation: wn-crossfade 230ms ease-out both;
+}
+
+@keyframes wn-crossfade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.player-caption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 24px;
+	padding: 17px 20px;
+	border-top: 1px solid var(--wn-line);
+}
+
+.player-caption h3 {
+	font-size: 1rem;
+	font-weight: 650;
+}
+
+.player-caption p {
+	margin-top: 4px;
+	color: var(--secondary-text);
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.playback {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--secondary-text);
+	font-size: 0.8125rem;
+}
+
+.playback-status {
+	white-space: nowrap;
+}
+
+.playback button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 86px;
+	min-height: 38px;
+	padding: 5px 10px;
+	border: 1px solid #43506a;
+	border-radius: 6px;
+	background: #252f44;
+	color: #f1f5fc;
+	font-weight: 650;
+}
+
+.playback button:hover:enabled {
+	background: #303e58;
+}
+
+.playback button:disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+
+.playback-icon {
+	width: 9px;
+	height: 11px;
+	border-inline: 3px solid currentColor;
+}
+
+.playback-icon.paused {
+	width: 0;
+	height: 0;
+	border: 6px solid transparent;
+	border-right: 0;
+	border-left: 9px solid currentColor;
+}
+
+.notch-install {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+	gap: 18px 40px;
+	margin-block: clamp(48px, 7vw, 84px) 0;
+	padding-block: 30px 56px;
+	border-top: 1px solid var(--wn-line);
+}
+
+.install-heading p {
+	margin-top: 7px;
+	line-height: 1.5;
+}
+
+.notch-install ol {
+	display: grid;
+	gap: 7px;
+	margin: 2px 0 18px;
+	padding-left: 1.4em;
+	color: var(--secondary-text);
+	line-height: 1.5;
+}
+
+.notch-install code {
+	color: #d7e6ff;
+	white-space: nowrap;
+}
+
+.install-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+}
+
+.install-links a {
+	color: var(--wn-accent);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+@media (max-width: 760px) {
+	.wn-width {
+		width: calc(100% - 36px);
+	}
+
+	.notch-hero {
+		grid-template-columns: minmax(0, 1fr);
+		padding-block: 44px;
+	}
+
+	.hero-capture {
+		width: min(100%, 520px);
+	}
+
+	.notch-install {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 560px) {
+	.notch-actions a {
+		gap: 7px;
+		padding-inline: 10px;
+		font-size: 0.85rem;
+	}
+
+	.player-caption {
+		flex-wrap: wrap;
+		padding: 13px;
+	}
+
+	.playback {
+		justify-content: space-between;
+		width: 100%;
+		min-height: 38px;
+	}
+
+	.feature-row,
+	.demo-row {
+		padding-inline: 5px;
+	}
+}
