@@ -13,8 +13,9 @@
 		select: (index: number) => void;
 	} = $props();
 
-	function alignSelection(row: HTMLElement, index: number) {
-		let current = index;
+	type Selection = { index: number; options: readonly string[] };
+
+	function alignSelection(row: HTMLElement, selection: Selection) {
 		let destroyed = false;
 
 		async function align(scroll = true) {
@@ -22,11 +23,12 @@
 			if (destroyed) return;
 
 			const track = row.firstElementChild as HTMLElement;
-			const button = track.querySelectorAll('button')[current];
+			const button = track.querySelectorAll('button')[selection.index];
 			if (!button) return;
 
 			track.style.setProperty('--offset', `${button.offsetLeft}px`);
 			track.style.setProperty('--size', `${button.offsetWidth}px`);
+			track.dataset.positioned = '';
 
 			const left = button.offsetLeft - 6;
 			const right = button.offsetLeft + button.offsetWidth + 6;
@@ -44,10 +46,14 @@
 		void align(false);
 
 		return {
-			update(next: number) {
-				current = next;
-				row.style.setProperty('--indicator-transition', 'transform 200ms ease, width 200ms ease');
-				void align();
+			update(next: Selection) {
+				const sameOptions = selection.options === next.options;
+				selection = next;
+				row.style.setProperty(
+					'--indicator-transition',
+					sameOptions ? 'transform 200ms ease, width 200ms ease' : 'none'
+				);
+				void align(sameOptions);
 			},
 			destroy() {
 				destroyed = true;
@@ -94,7 +100,7 @@
 	class:features={kind === 'feature'}
 	role={kind === 'feature' ? 'tablist' : 'radiogroup'}
 	aria-label={kind === 'feature' ? 'Features' : 'Recordings'}
-	use:alignSelection={active}
+	use:alignSelection={{ index: active, options }}
 >
 	<div class="track" role="presentation">
 		{#each options as label, index (label)}
@@ -173,7 +179,7 @@
 		font-size: 0.9375rem;
 	}
 
-	button:hover {
+	button:not([aria-selected='true'], [aria-checked='true']):hover {
 		background: #b3caff14;
 		color: white;
 	}
@@ -183,7 +189,7 @@
 		color: #f3f7ff;
 	}
 
-	button[aria-checked='true'] {
+	.track:not([data-positioned]) button[aria-checked='true'] {
 		background: #87acfc16;
 	}
 
