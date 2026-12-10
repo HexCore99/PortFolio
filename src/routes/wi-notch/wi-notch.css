@@ -36,8 +36,6 @@ body:has(.wi-notch-page) {
 .notch-header {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
 	min-height: 68px;
 	border-bottom: 1px solid var(--wn-line);
 }
@@ -71,12 +69,6 @@ body:has(.wi-notch-page) {
 	border-radius: 0 0 4px 4px;
 }
 
-.portfolio-link {
-	color: var(--secondary-text);
-	font-size: 0.875rem;
-}
-
-.portfolio-link:hover,
 .install-links a:hover {
 	color: white;
 }

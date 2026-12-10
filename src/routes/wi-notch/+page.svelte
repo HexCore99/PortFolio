@@ -136,7 +136,6 @@
 			<span class="notch-mark" aria-hidden="true"><span></span></span>
 			wi-notch
 		</a>
-		<a class="portfolio-link" href={resolve('/')}>Portfolio <span aria-hidden="true">↗</span></a>
 	</header>
 
 	<main class="wn-width">
