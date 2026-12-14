@@ -1,7 +1,7 @@
-"""Generate the public resume and browser previews. Requires ReportLab, pypdf, Pillow and Poppler."""
+"""Generate the public resume and browser previews. Requires ReportLab, pypdf, Pillow and Poppler or pypdfium2."""
 
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, which
 from subprocess import run
 
 from PIL import Image
@@ -15,7 +15,6 @@ from reportlab.platypus import (
     KeepTogether,
     Paragraph,
     SimpleDocTemplate,
-    Spacer,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,7 +59,7 @@ styles = {
         fontSize=10,
         leading=14,
         textColor=INK,
-        spaceBefore=12,
+        spaceBefore=9,
         spaceAfter=4,
     ),
     "project": ParagraphStyle(
@@ -69,7 +68,7 @@ styles = {
         fontSize=10.5,
         leading=15,
         textColor=INK,
-        spaceBefore=7,
+        spaceBefore=6,
         spaceAfter=2,
     ),
     "meta": ParagraphStyle(
@@ -132,74 +131,59 @@ story = [
         '<link href="https://github.com/HexCore99/">github.com/HexCore99</link> | <link href="https://www.linkedin.com/in/siabul-hassan/">linkedin.com/in/siabul-hassan</link> | Portfolio: <link href="https://siabulhassan.com/">siabulhassan.com</link>',
         "contact",
     ),
-    Spacer(1, 10),
-    p(
-        "Computer Science &amp; Engineering undergraduate building desktop applications, Windows utilities, and full-stack web platforms. Project work spans Rust, C++, React, and SQL-backed applications, including packaged desktop releases."
-    ),
     *section("Education"),
-    p("<b>B.Sc. in Computer Science &amp; Engineering</b>"),
-    p("United International University | Aug 2023 - Expected 2028"),
-    p("<b>CGPA:</b> 3.90 | 9th Trimester"),
-    p(
-        "<b>Scholarships:</b> Multiple 25% and 50% scholarships awarded during undergraduate studies."
-    ),
-    p(
-        "<b>Relevant coursework:</b> Data Structures &amp; Algorithms, Object-Oriented Programming, Database Systems, Microprocessors."
-    ),
+    p("<b>B.Sc. in Computer Science &amp; Engineering</b> | United International University"),
+    p("Aug 2023 - Expected 2028 | 9th Trimester | <b>CGPA:</b> 3.90"),
+    p("Awarded multiple 25% and 50% scholarships."),
+    *section("Experience"),
+    p("<b>Undergraduate Assistant</b> | United International University"),
+    p("Mentored approximately 80 students across two trimesters in Data Structures and Algorithms I and II. Helped students trace C and C++ programs, debug implementations and solve problems."),
     *section("Technical skills"),
-    p("<b>Languages:</b> C, C++, Rust, JavaScript, Python, Java"),
-    p(
-        "<b>Desktop / systems:</b> Tauri 2, raylib, SDL3, CLI tools, Windows file-system tooling"
-    ),
-    p(
-        "<b>Frontend:</b> React, SvelteKit, Next.js, Tailwind CSS, Zustand, Redux Toolkit"
-    ),
-    p("<b>Backend / data:</b> Express, Flask, SQLite, MySQL, JWT; TensorFlow/Keras"),
+    p("<b>Languages:</b> Rust, TypeScript, JavaScript, Python, C, C++, Java"),
+    p("<b>Desktop and graphics:</b> GPUI, Tauri 2, raylib"),
+    p("<b>Frontend:</b> React, SvelteKit, Next.js, Vite, Tailwind CSS, Zustand, React Router"),
+    p("<b>Backend and data:</b> Express, Flask, SQLite, MySQL, JWT, TensorFlow/Keras"),
     *section("Selected projects"),
+    project(
+        'WiNotch | <link href="https://siabulhassan.com/wi-notch/">Product site</link>',
+        "wi-notch",
+        "Rust / GPUI / Windows APIs / SQLite",
+        [
+            "Built and shipped a Windows 11 overlay that expands from a clock to show file search, clipboard history, media controls and a drag-and-drop file shelf.",
+            "Indexed files in the background, tracked file changes and connected playback controls to Windows media sessions.",
+        ],
+    ),
     project(
         "Taskora",
         "Taskora",
         "Tauri 2 / Rust / React / SQLite / Zustand",
-        [
-            "Built a Kanban desktop app with projects, boards, and task details in one workspace.",
-            "Used a Rust backend and SQLite for on-device storage; published downloadable release builds.",
-        ],
+        ["Built a desktop Kanban app that stores projects, boards and tasks locally in SQLite through a Rust backend."],
     ),
     project(
         "WhoLocks",
         "wholocks",
-        "Rust / Windows / CLI and GUI",
-        [
-            "Built a Windows utility to identify processes locking files or folders.",
-            "Added File Explorer integration and CLI and GUI workflows; published downloadable releases.",
-        ],
+        "Rust / GPUI / Windows",
+        ["Built a utility that identifies processes locking files or folders from File Explorer or the command line."],
     ),
     project(
         "QuickJudge",
         "QuickJudge",
-        "React / Express / MySQL / Redux Toolkit / JWT",
-        [
-            "Developed an online judge and programming-contest platform with problem sets, submissions, and leaderboards.",
-            "Implemented authenticated student and admin workflows with a SQL-backed application.",
-        ],
-    ),
-    project(
-        "HexSolve",
-        "hexcore99.github.io",
-        "C / C++ / Data Structures / Algorithms",
-        [
-            "Built an organized programming-solutions archive covering fundamentals, searching, sorting, linked lists, graphs, and other DSA topics.",
-        ],
-        url="https://hexcore99.github.io/",
-        display_url="hexcore99.github.io",
+        "React / Express / MySQL / JWT",
+        ["Developed an online judge with contest submissions, leaderboards and separate student and admin workflows."],
     ),
     project(
         "Neural Movie Recommender",
         "neural-movie-recommender",
         "Python / TensorFlow/Keras / Flask / Next.js",
-        [
-            "Connected a neural collaborative filtering model to a Flask API and a Next.js interface for movie browsing and recommendations.",
-        ],
+        ["Served movie recommendations from a neural collaborative filtering model through Flask and Next.js."],
+    ),
+    project(
+        "HexSolve",
+        "hexcore99.github.io",
+        "C / C++ / Java",
+        ["Organized programming solutions by topic, from sorting and recursion to linked lists and graphs."],
+        url="https://hexcore99.github.io/",
+        display_url="hexcore99.github.io",
     ),
 ]
 doc = SimpleDocTemplate(
@@ -220,6 +204,8 @@ text = reader.pages[0].extract_text()
 for required in [
     "Siabul Hassan",
     "3.90",
+    "WiNotch",
+    "Undergraduate Assistant",
     "WhoLocks",
     "Neural Movie Recommender",
     "1572-923076",
@@ -228,13 +214,21 @@ for required in [
 ]:
     assert required in text, required
 preview = OUTPUT.with_suffix(".png")
-run(
-    ["pdftoppm", "-scale-to", "2200", "-singlefile", "-png", str(OUTPUT), str(preview.with_suffix(""))],
-    check=True,
-)
+if which("pdftoppm"):
+    run(
+        ["pdftoppm", "-scale-to", "2200", "-singlefile", "-png", str(OUTPUT), str(preview.with_suffix(""))],
+        check=True,
+    )
+else:
+    import pypdfium2 as pdfium
+
+    with pdfium.PdfDocument(OUTPUT) as pdf:
+        page = pdf[0]
+        page.render(scale=2200 / page.get_height()).to_pil().save(preview)
 with Image.open(preview) as image:
     image.save(PUBLIC.with_suffix(".webp"), lossless=True, method=6)
 copyfile(preview, PREVIEW)
 copyfile(OUTPUT, PUBLIC)
+copyfile(OUTPUT, ROOT / 'static/siabul-hassan-resume.pdf')
 print(f"Created one-page resume: {OUTPUT} ({OUTPUT.stat().st_size:,} bytes)")
 print(f"Public copy: {PUBLIC}")

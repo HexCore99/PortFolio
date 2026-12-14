@@ -14,8 +14,8 @@
 			</p>
 			<p class="hero-description">
 				I'm <span class="name-highlight">Siabul Hassan</span>, a CS student at United International
-				University. I like to make desktop apps, full-stack platforms and the odd C++ experiment,
-				then ship them with release builds.
+				University. I build and ship desktop apps, full-stack platforms and the occasional C++
+				experiment.
 			</p>
 			<div class="hero-actions">
 				<NeoButton

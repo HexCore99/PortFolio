@@ -2,6 +2,8 @@
 	import { reveal } from '#lib/reveal.js';
 	import { NeoButton } from '@dvcol/neo-svelte/buttons';
 	import type { Project } from '#lib/data/portfolio.js';
+	import { resolve } from '$app/paths';
+	import NotchPreview from './NotchPreview.svelte';
 	import ProjectVisual from './ProjectVisual.svelte';
 	import Icon from './Icon.svelte';
 	let { project, compact = false }: { project: Project; compact?: boolean } = $props();
@@ -9,13 +11,18 @@
 </script>
 
 <article
-	use:reveal
+	{@attach (node) => reveal(node)?.destroy}
 	class="project-card"
 	class:featured={project.featured}
 	class:compact
 	aria-labelledby={`project-${project.id}`}
 >
-	<div class="visual-wrap"><ProjectVisual {project} {compact} /></div>
+	<div class="visual-wrap">
+		{#if project.visual === 'notch'}<NotchPreview />{:else}<ProjectVisual
+				{project}
+				{compact}
+			/>{/if}
+	</div>
 	<div class="project-copy">
 		<p class="project-category">
 			{#if project.featured}<span class="featured-dot"></span> FEATURED PROJECT{:else}{project.category}{/if}
@@ -28,6 +35,10 @@
 				<li class="project-tag">{tag}</li>
 			{/each}
 		</ul>
+		{#if project.visual === 'notch'}<a
+				class="button button-primary product"
+				href={resolve('wi-notch/')}>Explore WiNotch <Icon name="arrow" size={18} /></a
+			>{/if}
 		<div class="project-links">
 			<NeoButton
 				elevation={0}
@@ -47,7 +58,7 @@
 					hover={0}
 					active={0}
 					scale={false}
-					class="button button-primary"
+					class={project.featured ? 'button button-secondary' : 'button button-primary'}
 					href={project.releaseUrl}
 					{...{ target: '_blank', rel: 'noreferrer' }}
 					aria-label={`${project.title} latest release (opens in a new tab)`}
@@ -151,7 +162,7 @@
 	}
 	.featured {
 		display: grid;
-		grid-template-columns: 0.85fr 1.15fr;
+		grid-template-columns: 46% 54%;
 		background: var(--feature-panel);
 		color: var(--feature-text);
 	}
@@ -159,12 +170,33 @@
 		grid-column: 2;
 		grid-row: 1;
 		display: grid;
-		border-left: 1.5px solid var(--ink);
+		align-content: center;
+		min-width: 0;
+		padding: clamp(20px, 2.4vw, 36px);
+		background: #bfcfeb;
 	}
 	.featured .project-copy {
 		grid-column: 1;
 		grid-row: 1;
-		padding: 35px;
+		padding: 30px;
+	}
+	.product {
+		align-self: flex-start;
+		margin-bottom: 22px;
+		gap: 12px;
+		border-color: #111e30;
+	}
+	.featured .project-links {
+		--button-padding: 6px 0;
+		padding-top: 10px;
+		gap: 18px;
+	}
+	.featured .project-links :global(.button) {
+		border: 0;
+		background: transparent;
+		color: var(--feature-text);
+		padding: 0;
+		min-height: 38px;
 	}
 	.featured h3 {
 		font-size: 45px;
@@ -227,13 +259,14 @@
 			border-bottom: 1px solid #c3ccd2;
 		}
 	}
-	@media (max-width: 800px) {
+	@media (max-width: 850px) {
 		.featured {
 			display: flex;
 			flex-direction: column;
 		}
 		.featured .visual-wrap {
 			border-left: 0;
+			padding: 18px;
 			border-bottom: 1.5px solid var(--ink);
 		}
 		.project-copy {
@@ -247,6 +280,18 @@
 		}
 	}
 	@media (max-width: 600px) {
+		.featured .project-copy {
+			padding: 22px;
+		}
+		.featured .project-links {
+			gap: 12px;
+		}
+		.featured .tags {
+			margin: 16px 0 20px;
+		}
+		.product {
+			margin-bottom: 14px;
+		}
 		.compact .visual-wrap {
 			max-height: none;
 		}
@@ -261,7 +306,7 @@
 
 	.project-card {
 		transition:
-			translate 0.3s ease,
+			translate 0.22s cubic-bezier(0.23, 1, 0.32, 1),
 			box-shadow 0.3s ease,
 			border-color 0.3s ease;
 	}
@@ -271,12 +316,12 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.project-card:hover {
-			translate: 0 -7px;
+			translate: 0 -3px;
 			box-shadow: 0 14px 26px #182a411c;
 			border-color: var(--blue);
 		}
 		.project-card:hover .visual-wrap :global(img),
-		.project-card:hover .visual-wrap :global(svg) {
+		.project-card:not(.featured):hover .visual-wrap :global(svg) {
 			scale: 1.035;
 		}
 	}

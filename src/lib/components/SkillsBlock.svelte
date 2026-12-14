@@ -1,671 +1,428 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { projects as portfolioProjects } from '#lib/data/portfolio.js';
+	import { projects, skills } from '#lib/data/portfolio.js';
 	import SectionHeading from './SectionHeading.svelte';
 	import SkillIcon from './SkillIcon.svelte';
 
-	type CategoryName =
-		'Languages' | 'Frontend' | 'Backend and data' | 'Machine learning' | 'Desktop and tools';
-
-	type Skill = {
-		name: string;
-		category: CategoryName;
-		accent: string;
-		text: string;
-		projects: string[];
+	type Skill = (typeof skills)[number]['items'][number];
+	const names = skills.flatMap((group) => [...group.items]);
+	const accents: Record<Skill, string> = {
+		Rust: '#f26b3a',
+		TypeScript: '#3178c6',
+		JavaScript: '#f7df1e',
+		Python: '#ffdc65',
+		C: '#6a7bd6',
+		'C++': '#6797ee',
+		Java: '#f89820',
+		SvelteKit: '#ff6936',
+		React: '#61dafb',
+		'Next.js': '#fff',
+		Vite: '#b69cff',
+		'Tailwind CSS': '#68d4f5',
+		Zustand: '#f0a53a',
+		'React Router': '#ff9898',
+		GPUI: '#8bd8ff',
+		'Tauri 2': '#ffc131',
+		raylib: '#fff',
+		Express: '#ddd',
+		Flask: '#fff',
+		MySQL: '#80c9ed',
+		SQLite: '#65bbef',
+		JWT: '#ffaddb',
+		'TensorFlow/Keras': '#ffb164'
 	};
-
-	type ProjectTheme = { id: string; color: string };
-	type CategoryTheme = {
-		name: CategoryName;
-		color: string;
-		darkColor: string;
-		darkFill: string;
+	// The project cards show selected highlights, not every dependency.
+	const extra: Record<string, Skill[]> = {
+		taskora: ['JavaScript', 'Vite', 'Tailwind CSS'],
+		quickjudge: ['JavaScript', 'Vite', 'Tailwind CSS', 'React Router'],
+		movies: ['React'],
+		hexsolve: ['Java']
 	};
-
-	const categories: CategoryTheme[] = [
-		{
-			name: 'Languages',
-			color: '#f2cdb0',
-			darkColor: '#f0a979',
-			darkFill: '#34241f'
-		},
-		{ name: 'Frontend', color: '#c8dfc9', darkColor: '#7fd1a0', darkFill: '#1f3029' },
-		{
-			name: 'Backend and data',
-			color: '#c9daf0',
-			darkColor: '#7fb2f0',
-			darkFill: '#1e2b3b'
-		},
-		{
-			name: 'Machine learning',
-			color: '#dccbea',
-			darkColor: '#c29bf0',
-			darkFill: '#30243a'
-		},
-		{
-			name: 'Desktop and tools',
-			color: '#f1dfa4',
-			darkColor: '#f0cf6b',
-			darkFill: '#332f20'
-		}
-	];
-
-	const projectThemes: Record<string, ProjectTheme> = {
-		Taskora: { id: 'project-taskora', color: '#b7b9ff' },
-		WhoLocks: { id: 'project-wholocks', color: '#ff5d8f' },
-		'Color Picker': { id: 'project-color-picker', color: '#8bd8ff' },
-		QuickJudge: { id: 'project-quickjudge', color: '#ffd23f' },
-		HexSolve: { id: 'project-hexsolve', color: '#9fd8cb' },
-		Recommender: { id: 'project-movies', color: '#ffb98a' },
-		Snake: { id: 'project-snake', color: '#c9f27a' },
-		Clock: { id: 'project-clock', color: '#f5a8ff' }
-	};
-
-	const darkText = '#14213d';
-	const lightText = '#ffffff';
-	const skillRows: Skill[][] = [
-		[
-			{
-				name: 'Rust',
-				category: 'Languages',
-				accent: '#f26b3a',
-				text: darkText,
-				projects: ['Taskora', 'WhoLocks', 'Color Picker']
-			},
-			{
-				name: 'GPUI',
-				category: 'Desktop and tools',
-				accent: '#8bd8ff',
-				text: darkText,
-				projects: ['WhoLocks', 'Color Picker']
-			}
-		],
-		[
-			{
-				name: 'React',
-				category: 'Frontend',
-				accent: '#61dafb',
-				text: darkText,
-				projects: ['Taskora', 'QuickJudge']
-			},
-			{
-				name: 'Zustand',
-				category: 'Frontend',
-				accent: '#f0a53a',
-				text: darkText,
-				projects: ['Taskora']
-			},
-			{
-				name: 'Redux Toolkit',
-				category: 'Frontend',
-				accent: '#764abc',
-				text: lightText,
-				projects: ['QuickJudge']
-			}
-		],
-		[
-			{
-				name: 'Tauri 2',
-				category: 'Desktop and tools',
-				accent: '#ffc131',
-				text: darkText,
-				projects: ['Taskora']
-			},
-			{
-				name: 'SQLite',
-				category: 'Backend and data',
-				accent: '#4aa3d8',
-				text: darkText,
-				projects: ['Taskora']
-			}
-		],
-		[
-			{
-				name: 'Express',
-				category: 'Backend and data',
-				accent: '#b8bec9',
-				text: darkText,
-				projects: ['QuickJudge']
-			},
-			{
-				name: 'MySQL',
-				category: 'Backend and data',
-				accent: '#4479a1',
-				text: lightText,
-				projects: ['QuickJudge']
-			},
-			{
-				name: 'JWT',
-				category: 'Backend and data',
-				accent: '#fb015b',
-				text: lightText,
-				projects: ['QuickJudge']
-			}
-		],
-		[
-			{
-				name: 'Python',
-				category: 'Languages',
-				accent: '#4b8bbe',
-				text: lightText,
-				projects: ['Recommender']
-			},
-			{
-				name: 'Flask',
-				category: 'Backend and data',
-				accent: '#34d399',
-				text: darkText,
-				projects: ['Recommender']
-			},
-			{
-				name: 'TensorFlow/Keras',
-				category: 'Machine learning',
-				accent: '#ff8f00',
-				text: darkText,
-				projects: ['Recommender']
-			},
-			{
-				name: 'Next.js',
-				category: 'Frontend',
-				accent: '#e8e8e8',
-				text: darkText,
-				projects: ['Recommender']
-			}
-		],
-		[
-			{
-				name: 'Tailwind CSS',
-				category: 'Frontend',
-				accent: '#38bdf8',
-				text: darkText,
-				projects: []
-			},
-			{
-				name: 'Vite',
-				category: 'Frontend',
-				accent: '#a78bfa',
-				text: darkText,
-				projects: []
-			},
-			{
-				name: 'React Router',
-				category: 'Frontend',
-				accent: '#ef4444',
-				text: lightText,
-				projects: []
-			}
-		],
-		[
-			{
-				name: 'C++',
-				category: 'Languages',
-				accent: '#00599c',
-				text: lightText,
-				projects: ['HexSolve', 'Snake', 'Clock']
-			},
-			{
-				name: 'raylib',
-				category: 'Desktop and tools',
-				accent: '#f2f2f2',
-				text: darkText,
-				projects: ['Snake', 'Clock']
-			}
-		],
-		[
-			{
-				name: 'CLI tools',
-				category: 'Desktop and tools',
-				accent: '#9be564',
-				text: darkText,
-				projects: ['WhoLocks']
-			},
-			{
-				name: 'Windows file-system tooling',
-				category: 'Desktop and tools',
-				accent: '#00a4ef',
-				text: darkText,
-				projects: ['WhoLocks']
-			}
-		],
-		[
-			{
-				name: 'C',
-				category: 'Languages',
-				accent: '#6a7bd6',
-				text: lightText,
-				projects: ['HexSolve']
-			},
-			{ name: 'Java', category: 'Languages', accent: '#f89820', text: darkText, projects: [] },
-			{
-				name: 'JavaScript',
-				category: 'Languages',
-				accent: '#f7df1e',
-				text: darkText,
-				projects: []
-			},
-			{
-				name: 'TypeScript',
-				category: 'Languages',
-				accent: '#3178c6',
-				text: lightText,
-				projects: []
-			},
-			{
-				name: 'SvelteKit',
-				category: 'Frontend',
-				accent: '#ff3e00',
-				text: darkText,
-				projects: []
-			},
-			{
-				name: 'SDL3',
-				category: 'Desktop and tools',
-				accent: '#3a8fd6',
-				text: lightText,
-				projects: []
-			}
-		]
-	];
-
-	const otherProjectIds = new Set(
-		portfolioProjects.filter((p) => p.additional && !p.featured).map((p) => `project-${p.id}`)
-	);
-	let highlightedProjects = $state<string[] | null>(null);
-
-	function highlight(projects: string[]) {
-		highlightedProjects = projects;
+	const webStack: Skill[] = ['TypeScript', 'SvelteKit', 'Vite'];
+	function usedIn(skill: Skill) {
+		const links = projects
+			.filter((p) => p.tags.includes(skill) || extra[p.id]?.includes(skill))
+			.map((p) => ({
+				title: p.title,
+				href: (p.additional ? resolve('projects/') : '') + '#project-' + p.id
+			}));
+		if (webStack.includes(skill))
+			links.push(
+				{ title: 'Portfolio', href: '#top' },
+				{ title: 'WiNotch website', href: resolve('wi-notch/') }
+			);
+		return links;
 	}
 
-	function clearHighlight() {
-		highlightedProjects = null;
-	}
+	let active = $state<Skill>('Rust');
+	let pinned = false;
+	let associations = $derived(usedIn(active));
 
-	function revealRows(skillsTable: HTMLDivElement) {
-		const rows = skillsTable.querySelectorAll<HTMLElement>('.project-row');
-		if (!('IntersectionObserver' in window)) {
-			rows.forEach((row) => row.classList.add('is-visible'));
-			return;
-		}
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('is-visible');
-						observer.unobserve(entry.target);
-					}
-				}
-			},
-			{ threshold: 0.2 }
-		);
-
-		rows.forEach((row) => observer.observe(row));
-		return () => observer.disconnect();
-	}
-
-	function categoryTheme(category: CategoryName) {
-		return categories.find((item) => item.name === category) ?? categories[0];
-	}
-
-	function rowProjects(row: Skill[]) {
-		return [...new Set(row.flatMap((skill) => skill.projects))];
-	}
-
-	function skillStyle(skill: Skill, index: number) {
-		const category = categoryTheme(skill.category);
-		return `--chip-accent: ${skill.accent}; --chip-text: ${skill.text}; --category-color: ${category.color}; --category-dark-color: ${category.darkColor}; --category-dark-fill: ${category.darkFill}; --chip-index: ${index};`;
-	}
-
-	function projectStyle(project: string, index: number) {
-		return `--project-color: ${projectThemes[project].color}; --project-index: ${index};`;
+	function navigate(event: KeyboardEvent, name: Skill) {
+		const i = names.indexOf(name);
+		const next: Record<string, number> = {
+			ArrowLeft: i - 1,
+			ArrowUp: i - 1,
+			ArrowRight: i + 1,
+			ArrowDown: i + 1,
+			Home: 0,
+			End: names.length - 1
+		};
+		const index = next[event.key];
+		if (typeof index !== 'number') return;
+		event.preventDefault();
+		const buttons = (event.currentTarget as HTMLButtonElement)
+			.closest('.categories')
+			?.querySelectorAll('button');
+		buttons?.[(index + names.length) % names.length].focus();
 	}
 </script>
 
-<div class="skills-layout">
-	<div class="skills-rail">
-		<SectionHeading id="about-title" title="Skills" />
-		<ul class="legend" aria-label="Skill categories">
-			{#each categories as category (category.name)}
-				<li
-					style={`--category-color: ${category.color}; --category-dark-color: ${category.darkColor};`}
-				>
-					<span aria-hidden="true"></span>{category.name}
-				</li>
-			{/each}
-		</ul>
+<div class="layout">
+	<div class="title">
+		<SectionHeading title="Skills" id="about-title" />
+		<p id="skill-hint">Choose a skill to see the projects I used it in.</p>
+		<span id="skill-keys" class="sr-only"
+			>Use arrow keys to change the skill, then Tab to reach its projects.</span
+		>
 	</div>
-
-	<div class="skills-table" {@attach revealRows}>
-		<div class="table-heading" aria-hidden="true">
-			<span>Skill (hover one)</span><span>Where I used it</span>
-		</div>
-		{#each skillRows as row, rowIndex (rowIndex)}
-			{@const projects = rowProjects(row)}
-			<div class="project-row">
-				<ul class="skill-list" aria-label={`Skill group ${rowIndex + 1}`}>
-					{#each row as skill, index (skill.name)}
-						<li>
-							<button
-								type="button"
-								class="skill-chip"
-								style={skillStyle(skill, index)}
-								aria-label={`Highlight projects using ${skill.name}`}
-								onpointerenter={() => highlight(skill.projects)}
-								onpointerleave={clearHighlight}
-								onfocus={() => highlight(skill.projects)}
-								onblur={clearHighlight}
+	<div
+		class="categories"
+		role="toolbar"
+		tabindex="-1"
+		aria-describedby="skill-hint skill-keys"
+		aria-label="Technologies"
+		onpointerleave={() => (pinned = false)}
+	>
+		{#each skills as group (group.title)}
+			<div class="category">
+				<h3>{group.title}</h3>
+				<div class="badges">
+					{#each group.items as name (name)}
+						<button
+							type="button"
+							aria-pressed={active === name}
+							aria-controls="skill-projects"
+							tabindex={active === name ? 0 : -1}
+							onpointerenter={(event) => {
+								if (event.pointerType === 'mouse' && !pinned) active = name;
+							}}
+							onfocus={() => (active = name)}
+							onclick={() => {
+								active = name;
+								pinned = true;
+							}}
+							onkeydown={(event) => navigate(event, name)}
+						>
+							<span class="icon" style:--skill-background={accents[name]}><SkillIcon {name} /></span
 							>
-								<span class="skill-icon"><SkillIcon name={skill.name} /></span>
-								<span>{skill.name}</span>
-							</button>
-						</li>
+							{name}
+						</button>
 					{/each}
-				</ul>
-
-				{#if projects.length}
-					<div class="project-list" aria-label="Projects using these skills">
-						{#each projects as project, index (project)}
-							<a
-								href={`${otherProjectIds.has(projectThemes[project].id) ? resolve('projects/') : ''}#${projectThemes[project].id}`}
-								style={projectStyle(project, index)}
-								class:dimmed={highlightedProjects !== null &&
-									!highlightedProjects.includes(project)}>{project}</a
-							>
-						{/each}
-					</div>
-				{:else}
-					<p class="no-project">Also used. Not in a featured project yet.</p>
-				{/if}
+				</div>
 			</div>
 		{/each}
 	</div>
+	<aside id="skill-projects" aria-labelledby="used-heading">
+		<h3 id="used-heading">Where I used it</h3>
+		<div aria-live="polite" aria-atomic="true">
+			{#key active}
+				<div class="matches">
+					<strong
+						><span class="icon" style:--skill-background={accents[active]}
+							><SkillIcon name={active} /></span
+						>{active}</strong
+					>
+					<div class="links">
+						{#each associations as project (project.href)}
+							<a class:wide={project.title.length > 18} href={project.href}
+								>{project.title}<span aria-hidden="true">↗</span></a
+							>
+						{/each}
+					</div>
+				</div>
+			{/key}
+		</div>
+	</aside>
 </div>
 
 <style>
-	.skills-layout {
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.layout {
 		display: grid;
-		grid-template-columns: 200px minmax(0, 1fr);
+		grid-template-columns: 155px minmax(0, 1fr) 268px;
 		gap: 40px;
 		align-items: start;
 	}
-	.skills-rail {
-		position: sticky;
-		top: 120px;
-		align-self: start;
+	.title :global(.section-heading) {
+		margin: 0 0 12px;
 	}
-	.skills-rail :global(.section-heading) {
-		margin: 0 0 20px;
+	.title p {
+		font-size: 14px;
+		line-height: 1.55;
+		color: var(--muted);
 	}
-	.skills-rail :global(h2) {
-		max-width: 180px;
+	.title :global(h2) {
 		font-size: 34px;
-		line-height: 1.12;
 		letter-spacing: -1.3px;
 	}
-	.legend {
-		display: grid;
-		gap: 9px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		color: var(--muted);
-		font: 400 11px/1.4 var(--mono);
+	.category {
+		--fill: #f2cdb0;
+		--edge: #f0a979;
+		--shade: #34241f;
+		padding: 18px 0 21px;
+		border-top: 1px solid var(--line);
 	}
-	.legend li {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		font-weight: 500;
+	.category:nth-child(2) .badges {
+		max-width: 560px;
 	}
-	.legend li > span {
-		width: 14px;
-		height: 14px;
-		border: 2px solid var(--ink);
-		border-radius: 4px;
-		background: var(--category-color);
-		box-shadow: 2px 2px 0 var(--ink);
+	.category:first-child {
+		padding-top: 0;
+		border: 0;
 	}
-	:global(html[data-theme='dark']) .legend li {
-		color: var(--category-dark-color);
+	.category:nth-child(2) {
+		--fill: #c8dfc9;
+		--edge: #7fd1a0;
+		--shade: #1f3029;
 	}
-	:global(html[data-theme='dark']) .legend li > span {
-		border-color: var(--category-dark-color);
-		background: var(--category-dark-color);
-		box-shadow: 2px 2px 0 color-mix(in srgb, var(--category-dark-color) 45%, transparent);
+	.category:nth-child(3) {
+		--fill: #f1dfa4;
+		--edge: #f0cf6b;
+		--shade: #332f20;
 	}
-	.skills-table {
-		min-width: 0;
+	.category:nth-child(4) {
+		--fill: #c9daf0;
+		--edge: #7fb2f0;
+		--shade: #1e2b3b;
 	}
-	.table-heading,
-	.project-row {
-		display: grid;
-		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-		gap: 20px;
-		align-items: center;
+	.category:nth-child(5) {
+		--fill: #dccbea;
+		--edge: #c29bf0;
+		--shade: #30243a;
 	}
-	.table-heading {
-		padding: 0 0 10px;
-		border-bottom: 1px solid var(--line);
-		color: var(--muted);
-		font: 400 12px/1.4 var(--mono);
+	h3 {
+		font: 600 13px/1.4 var(--mono);
 	}
-	.project-row {
-		position: relative;
-		padding: 20px 0 22px;
-	}
-	.project-row::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		height: 1px;
-		background: var(--line);
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
-	}
-	.project-row:global(.is-visible)::after {
-		transform: none;
-	}
-	.skill-list,
-	.project-list {
+	.badges,
+	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px 12px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		gap: 12px 10px;
+		margin-top: 12px;
 	}
-	.skill-chip {
-		--chip-line: var(--ink);
-		--chip-shadow: var(--ink);
-		--chip-fill: var(--category-color);
-		position: relative;
-		isolation: isolate;
-		overflow: hidden;
+	button,
+	.icon,
+	a,
+	strong {
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
-		padding: 5px 12px 5px 6px;
-		border: 2px solid var(--chip-line);
-		border-radius: 7px;
-		background: var(--chip-fill);
-		color: #14213d;
-		box-shadow: 3px 3px 0 var(--chip-shadow);
-		font: 500 12px/1.4 var(--mono);
-		cursor: default;
-		user-select: none;
-		transition:
-			transform 0.2s cubic-bezier(0.3, 1.7, 0.5, 1),
-			box-shadow 0.2s,
-			color 0.25s;
-		animation: chip-pop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) backwards paused;
-		animation-delay: calc(var(--chip-index) * 45ms);
 	}
-	:global(html[data-theme='dark']) .skill-chip {
-		--chip-line: var(--category-dark-color);
-		--chip-shadow: var(--category-dark-color);
-		--chip-fill: var(--category-dark-fill);
+	button {
+		--stroke: var(--ink);
+		padding: 5px 9px 5px 5px;
+		border: 2px solid var(--stroke);
+		border-radius: 7px;
+		font: 600 12px/1.4 var(--mono);
+		background: var(--fill);
+		box-shadow: 3px 3px var(--stroke);
+		color: #14213d;
+		min-height: 42px;
+		scroll-margin-top: 12px;
+	}
+	:global(html[data-theme='dark']) button {
+		--stroke: var(--edge);
+		background: var(--shade);
 		color: var(--ink);
 	}
-	.project-row:global(.is-visible) .skill-chip,
-	.project-row:global(.is-visible) .project-list a {
-		animation-play-state: running;
-	}
-	.skill-chip::before {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		inset: 0;
-		background: var(--chip-accent);
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform 0.32s cubic-bezier(0.7, 0, 0.2, 1);
-	}
-	.skill-chip::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: -40%;
-		width: 30%;
-		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-		transform: skewX(-20deg);
-		pointer-events: none;
-	}
-	.skill-chip:hover,
-	.skill-chip:focus-visible {
-		transform: translate(-2px, -3px);
-		box-shadow: 6px 6px 0 var(--chip-shadow);
-		color: var(--chip-text);
-		outline: 0;
-	}
-	.skill-chip:hover::before,
-	.skill-chip:focus-visible::before {
-		transform: none;
-	}
-	.skill-chip:hover::after,
-	.skill-chip:focus-visible::after {
-		left: 120%;
-		transition: left 0.6s ease;
-	}
-	.skill-chip:active {
-		transform: translate(2px, 2px);
-		box-shadow: 1px 1px 0 var(--chip-shadow);
-	}
-	.skill-icon {
-		--skill-background: var(--chip-accent);
-		display: grid;
-		place-items: center;
-		min-width: 28px;
+	.icon {
+		flex: none;
+		width: 28px;
 		height: 28px;
-		padding: 0 2px;
-		border: 2px solid var(--chip-line);
+		border: 1.5px solid #172b44;
+		background: var(--skill-background);
 		border-radius: 5px;
-		background: var(--chip-accent);
-		color: var(--chip-text);
-		transition:
-			transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1),
-			background 0.25s,
-			color 0.25s;
-	}
-	.skill-chip:hover .skill-icon,
-	.skill-chip:focus-visible .skill-icon {
-		transform: rotate(-14deg) scale(1.18);
-		border-color: #14213d;
-		background: #fffdf7;
+		justify-content: center;
 		color: #14213d;
 	}
-	.project-list a {
-		padding: 3px 10px;
+	button[aria-pressed='true'],
+	:global(html[data-theme='dark']) button[aria-pressed='true'] {
+		background: var(--ink);
+		color: var(--paper);
+		box-shadow: none;
+		transform: translate(2px, 2px);
+	}
+	aside {
+		position: sticky;
+		top: 122px;
 		border: 2px solid var(--ink);
-		border-radius: 5px;
-		background: var(--project-color);
-		color: #14213d;
-		box-shadow: 2px 2px 0 var(--ink);
-		font: 500 11px/1.5 var(--mono);
+		border-radius: 10px;
+		background: var(--white);
+		box-shadow: 5px 5px var(--ink);
+		overflow: hidden;
+	}
+	aside h3 {
+		padding: 12px 16px;
+		background: var(--nav-tab-background);
+		border-bottom: 2px solid var(--ink);
+	}
+	.matches {
+		padding: 18px;
+	}
+	strong {
+		font-size: 20px;
+		letter-spacing: -0.5px;
+	}
+	.links {
+		display: grid;
+		gap: 0;
+	}
+	a {
+		font-size: 14px;
+		line-height: 1.35;
+		font-weight: 600;
+		min-height: 43px;
+		border-top: 1px solid var(--line);
 		text-decoration: none;
-		animation: chip-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards paused;
-		animation-delay: calc(280ms + var(--project-index) * 70ms);
-		transition:
-			transform 0.15s,
-			box-shadow 0.15s,
-			opacity 0.2s,
-			filter 0.2s;
+		justify-content: space-between;
+		padding-block: 6px;
 	}
-	.project-list a:hover,
-	.project-list a:focus-visible {
-		transform: translateY(-2px);
-		box-shadow: 4px 4px 0 var(--ink);
+	a span {
+		color: var(--blue);
 	}
-	.project-list a.dimmed {
-		opacity: 0.2;
-		filter: grayscale(1);
-		transform: scale(0.94);
+	a:focus-visible {
+		outline-offset: -2px;
 	}
-	.no-project {
-		margin: 0;
-		color: var(--muted);
-		font: 400 12px/1.5 var(--mono);
+	@media (hover: hover) and (pointer: fine) {
+		button:hover:not([aria-pressed='true']) {
+			transform: translateY(-2px);
+		}
+		a:hover {
+			color: var(--blue);
+		}
 	}
-	@keyframes chip-pop {
-		from {
-			opacity: 0;
-			transform: translateY(14px) scale(0.85) rotate(-3deg);
+	@media (prefers-reduced-motion: no-preference) {
+		button:not(:focus-visible),
+		a:not(:focus-visible) {
+			transition:
+				transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+				background-color 150ms,
+				color 150ms,
+				box-shadow 150ms;
+		}
+		.layout:not(:has(:focus-visible)) .matches {
+			animation: appear 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+		}
+		@keyframes appear {
+			from {
+				opacity: 0.6;
+			}
 		}
 	}
 	@media (max-width: 1100px) {
-		.skills-layout {
-			grid-template-columns: 1fr;
-			gap: 28px;
+		.layout {
+			grid-template-columns: 1fr 255px;
+			gap: 25px;
 		}
-		.skills-rail {
-			position: static;
+		.title {
+			grid-column: 1/-1;
 		}
-		.skills-rail :global(h2) {
-			max-width: none;
-			font-size: 36px;
-		}
-		.legend {
-			grid-template-columns: repeat(3, max-content);
-			gap: 9px 20px;
+		.title :global(.section-heading) {
+			margin: 0 0 6px;
 		}
 	}
-	@media (max-width: 700px) {
-		.skills-rail :global(h2) {
-			font-size: 32px;
+	@media (max-width: 760px) {
+		.layout {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 22px;
 		}
-		.legend {
-			grid-template-columns: repeat(2, minmax(0, max-content));
+		aside {
+			order: -1;
+			top: calc(94px + env(safe-area-inset-top, 0px));
+			z-index: 2;
+			box-shadow: 3px 3px var(--ink);
 		}
-		.table-heading {
+		.title {
+			order: -2;
+		}
+		aside h3 {
+			font-size: 12px;
+			padding: 10px 12px;
+		}
+		.matches {
+			padding: 10px 12px;
+		}
+		strong {
+			position: absolute;
+			top: 8px;
+			right: 12px;
+			font: 700 12px var(--mono);
+		}
+		strong .icon {
+			width: 22px;
+			height: 22px;
+		}
+		.links {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 6px;
+			grid-auto-rows: 36px;
+			min-height: 78px;
+			align-content: center;
+			margin: 0;
+		}
+		a {
+			min-height: 36px;
+			gap: 3px;
+			border: none;
+			font-size: 12px;
+			background: var(--tag-background);
+			padding: 5px 8px;
+			border-radius: 4px;
+		}
+		button {
+			scroll-margin-top: 164px;
+		}
+	}
+	@media (max-width: 760px) {
+		a.wide,
+		a:only-child {
+			grid-column: 1/-1;
+		}
+		a:only-child {
+			justify-content: center;
+			gap: 10px;
+		}
+		.matches {
+			padding: 8px 10px;
+		}
+	}
+	@media (max-width: 360px) {
+		aside h3,
+		strong {
+			font-size: 11px;
+		}
+		strong {
+			right: 8px;
+		}
+		strong .icon {
 			display: none;
 		}
-		.project-row {
-			grid-template-columns: 1fr;
-			gap: 12px;
+		a {
+			font-size: 11px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.project-row::after,
-		.skill-chip,
-		.skill-chip::before,
-		.skill-chip::after,
-		.skill-icon,
-		.project-list a {
-			animation: none;
-			transition: none;
-		}
-		.skill-chip:hover,
-		.skill-chip:focus-visible,
-		.skill-chip:active,
-		.skill-chip:hover .skill-icon,
-		.skill-chip:focus-visible .skill-icon,
-		.project-list a:hover,
-		.project-list a:focus-visible,
-		.project-list a.dimmed {
+		button:hover:not([aria-pressed='true']) {
 			transform: none;
 		}
 	}

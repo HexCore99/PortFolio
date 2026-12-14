@@ -11,7 +11,7 @@
 	import PageMetadata from '#lib/components/PageMetadata.svelte';
 	import { resolve } from '$app/paths';
 	const description =
-		'Siabul Hassan builds practical software across web, desktop, and systems. Explore Taskora, WhoLocks, full-stack applications, and C++ projects.';
+		'Siabul Hassan builds practical software across web, desktop, and systems. Explore WiNotch, Taskora, WhoLocks, full-stack applications, and C++ projects.';
 </script>
 
 <PageMetadata title="Siabul Hassan — Software Engineer" {description} path="/" />
@@ -138,6 +138,22 @@
 		display: flex;
 		justify-content: center;
 		margin-top: 28px;
+	}
+	@media (min-width: 741px) {
+		.project-grid :global(article:last-child:nth-child(odd)) {
+			grid-column: 1/-1;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: stretch;
+		}
+		.project-grid :global(article:last-child:nth-child(odd) .project-visual) {
+			height: 100%;
+			aspect-ratio: auto;
+			border-bottom: 0;
+		}
+		.project-grid :global(article:last-child:nth-child(odd) img) {
+			height: auto;
+		}
 	}
 	@media (max-width: 740px) {
 		.project-grid {

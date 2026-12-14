@@ -12,7 +12,7 @@ export type Project = {
 	image?: { src: AssetPath; alt: string; width: number; height: number };
 	featured: boolean;
 	additional?: boolean;
-	visual?: 'judge' | 'archive';
+	visual?: 'judge' | 'archive' | 'notch';
 };
 
 export const profile = {
@@ -25,10 +25,24 @@ export const profile = {
 
 export const projects: Project[] = [
 	{
+		id: 'wi-notch',
+		title: 'WiNotch',
+		category: 'Windows 11 · Desktop',
+		summary:
+			'Hover over a notch at the top of your Windows 11 desktop to search files, move them between apps or control music.',
+		detail:
+			'I built the interface in Rust with GPUI. File indexing runs in the background, and Windows media sessions let the notch control the active player.',
+		tags: ['Rust', 'GPUI', 'Windows APIs', 'SQLite'],
+		repositoryUrl: 'https://github.com/HexCore99/wi-notch',
+		releaseUrl: 'https://github.com/HexCore99/wi-notch/releases/latest',
+		featured: true,
+		visual: 'notch'
+	},
+	{
 		id: 'taskora',
 		title: 'Taskora',
 		category: 'Desktop · Productivity',
-		summary: ' Kanban for focused personal work.',
+		summary: 'Kanban for focused personal work.',
 		detail:
 			'Projects, boards, and task details in one desktop workspace. Built with a Rust backend and SQLite storage to keep your work on your own device.',
 		tags: ['Tauri 2', 'Rust', 'React', 'SQLite', 'Zustand'],
@@ -40,7 +54,7 @@ export const projects: Project[] = [
 			width: 1715,
 			height: 1022
 		},
-		featured: true
+		featured: false
 	},
 	{
 		id: 'wholocks',
@@ -78,6 +92,23 @@ export const projects: Project[] = [
 		featured: false
 	},
 	{
+		id: 'movies',
+		title: 'Neural Movie Recommender',
+		category: 'Machine learning · Movie discovery',
+		summary: 'Connecting learned preferences with the next movie.',
+		detail:
+			'A movie discovery app powered by neural collaborative filtering. A TensorFlow/Keras model connects to a Flask API and Next.js interface for browsing and recommendations.',
+		tags: ['Python', 'TensorFlow/Keras', 'Flask', 'Next.js'],
+		repositoryUrl: 'https://github.com/HexCore99/neural-movie-recommender',
+		image: {
+			src: 'projects/movies.png',
+			alt: 'Neural Movie Recommender browser with a title search and movie cards for Toy Story, Jumanji, Grumpier Old Men, and Waiting to Exhale.',
+			width: 1900,
+			height: 945
+		},
+		featured: false
+	},
+	{
 		id: 'hexsolve',
 		title: 'HexSolve',
 		category: 'Learning resource · Problem solving',
@@ -92,23 +123,6 @@ export const projects: Project[] = [
 			alt: 'HexSolve programming solutions site showing a loop problem, sample input and output, C solution code, and topic navigation.',
 			width: 1381,
 			height: 827
-		},
-		featured: false
-	},
-	{
-		id: 'movies',
-		title: 'Neural Movie Recommender',
-		category: 'Machine learning · Movie discovery',
-		summary: 'Connecting learned preferences with the next movie.',
-		detail:
-			'A movie discovery app powered by neural collaborative filtering. A TensorFlow/Keras model connects to a Flask API and Next.js interface for browsing and recommendations.',
-		tags: ['Python', 'TensorFlow/Keras', 'Flask', 'Next.js'],
-		repositoryUrl: 'https://github.com/HexCore99/neural-movie-recommender',
-		image: {
-			src: 'projects/movies.png',
-			alt: 'Neural Movie Recommender browser with a title search and movie cards for Toy Story, Jumanji, Grumpier Old Men, and Waiting to Exhale.',
-			width: 1900,
-			height: 945
 		},
 		featured: false
 	},
@@ -169,36 +183,15 @@ export const projects: Project[] = [
 ];
 
 export const skills = [
-	{
-		title: 'Languages',
-		items: ['C', 'Rust', 'Python', 'C++', 'Java', 'JavaScript', 'TypeScript']
-	},
+	{ title: 'Languages', items: ['Rust', 'TypeScript', 'JavaScript', 'Python', 'C', 'C++', 'Java'] },
 	{
 		title: 'Frontend',
-		items: [
-			'SvelteKit',
-			'React',
-			'Next.js',
-			'Vite',
-			'Tailwind CSS',
-			'Redux Toolkit',
-			'Zustand',
-			'React Router'
-		]
+		items: ['SvelteKit', 'React', 'Next.js', 'Vite', 'Tailwind CSS', 'Zustand', 'React Router']
 	},
-	{
-		title: 'Backend and data',
-		items: ['Express', 'Flask', 'MySQL', 'SQLite', 'JWT']
-	},
-	{
-		title: 'Machine learning',
-		items: ['TensorFlow/Keras']
-	},
-	{
-		title: 'Desktop and tools',
-		items: ['GPUI', 'Tauri 2', 'raylib', 'SDL3', 'CLI tools', 'Windows file-system tooling']
-	}
-];
+	{ title: 'Desktop & graphics', items: ['GPUI', 'Tauri 2', 'raylib'] },
+	{ title: 'Backend & databases', items: ['Express', 'Flask', 'MySQL', 'SQLite', 'JWT'] },
+	{ title: 'Machine learning', items: ['TensorFlow/Keras'] }
+] as const;
 
 export const experience = {
 	role: 'Undergraduate Assistant (UGA)',

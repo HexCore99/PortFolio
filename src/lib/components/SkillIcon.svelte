@@ -12,7 +12,6 @@
 		'Next.js': 'nextdotjs',
 		Vite: 'vite',
 		'Tailwind CSS': 'tailwindcss',
-		'Redux Toolkit': 'redux',
 		'React Router': 'reactrouter',
 		Express: 'express',
 		Flask: 'flask',
@@ -56,10 +55,6 @@
 			/>
 		{:else if name === 'GPUI'}
 			<rect x="2" y="3" width="20" height="17" rx="2" /><path d="M2 8h20M8 8v12" />
-		{:else if name === 'SDL3'}
-			<rect x="2" y="3" width="20" height="15" rx="2" /><path
-				d="M8 22h8m-4-4v4M6 8h5m-5 4h3m6-4 3 3-3 3"
-			/>
 		{:else if name === 'Java'}
 			<path
 				d="M5 10h12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Zm12 1h2a3 3 0 0 1 0 6h-2M9 7c-3-3 3-3 0-6m5 6c-3-3 3-3 0-6"
@@ -73,10 +68,6 @@
 				rx="7"
 				fill="var(--white)"
 			/><path d="M8 11h.01M16 11h.01m-6 4h4l-2 2Z" />
-		{:else if name === 'CLI tools'}
-			<rect x="2" y="3" width="20" height="18" rx="3" /><path d="m6 8 4 4-4 4m7 0h5" />
-		{:else}
-			<path d="M3 5h7l2 3h9v12H3Z" /><path d="M7 13h3v3H7Zm7 0h3v3h-3Z" />
 		{/if}
 	</svg>
 {/if}
