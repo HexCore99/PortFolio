@@ -1,268 +1,182 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
-	import { onMount, tick } from 'svelte';
-	import DemoSelector from './DemoSelector.svelte';
-	import { demos, features } from './demos';
+	import { asset } from '$app/paths';
+	import { tick } from 'svelte';
+	import Player from './Player.svelte';
+	import Chapter from './Chapter.svelte';
+	import { chapters, desktop, type Demo } from './demos';
 	import './wi-notch.css';
 
 	const repository = 'https://github.com/HexCore99/wi-notch';
-	const release = `${repository}/releases/latest`;
-	const still = asset('wi-notch/page-navigation.webp');
-
-	type Clip = { demo: (typeof demos)[number]; request: number };
-
-	let featureIndex = $state(0);
-	let demoIndex = $state(0);
-	let featureDemos = $derived(demos.filter((demo) => demo.feature === features[featureIndex]));
-	let selected = $derived(featureDemos[demoIndex]);
-	let front = $state.raw<Clip>({ demo: demos[0], request: 0 });
-	let pending = $state.raw<Clip | null>(null);
-	let outgoing = $state.raw<Clip | null>(null);
-	let stage: HTMLDivElement;
-	let request = 0;
-	let reducedMotion = $state(false);
-	let playing = $state(false);
-	let muted = $state(true);
-	let failed = $state(false);
-
-	function currentVideo() {
-		return stage.querySelector<HTMLVideoElement>('video[data-front]')!;
-	}
-
-	async function play(video: HTMLVideoElement) {
-		try {
-			await video.play();
-		} catch {
-			// Playback can be blocked or interrupted by another selection. The play button stays available.
-		}
-	}
-
-	onMount(() => {
-		const preference = matchMedia('(prefers-reduced-motion: reduce)');
-		reducedMotion = preference.matches;
-
-		const updatePreference = () => {
-			reducedMotion = preference.matches;
-			if (reducedMotion) {
-				currentVideo().pause();
-				outgoing = null;
-			}
-		};
-		preference.addEventListener('change', updatePreference);
-		if (!reducedMotion) void play(currentVideo());
-
-		return () => preference.removeEventListener('change', updatePreference);
-	});
-
-	function selectFeature(index: number) {
-		if (index === featureIndex) return;
-		featureIndex = index;
-		selectDemo(0);
-	}
-
-	function selectDemo(index: number) {
-		demoIndex = index;
-		const demo = featureDemos[index];
-		const video = currentVideo();
-		video.pause();
-		playing = false;
-
-		if (demo === front.demo && !failed) {
-			pending = null;
-			video.currentTime = 0;
-			if (!reducedMotion) void play(video);
-			return;
-		}
-
-		failed = false;
-		pending = { demo, request: ++request };
-	}
-
-	async function showReadyClip(clip: Clip, video: HTMLVideoElement) {
-		if (pending?.request !== clip.request) return;
-
-		outgoing = reducedMotion ? null : front;
-		front = clip;
-		pending = null;
-
+	const release = repository + '/releases/latest';
+	const title = 'WiNotch — A dynamic notch for Windows 11';
+	const description =
+		'Hover over the clock to find files, control music and start a focus timer. Watch WiNotch in action and download the portable Windows 11 app.';
+	let dialog: HTMLDialogElement;
+	let zoomed = $state(false);
+	let paused = $state(true);
+	async function zoom(value: boolean) {
+		zoomed = value;
 		await tick();
-		if (front.request === clip.request && !pending && !reducedMotion) void play(video);
+		const frame = dialog.querySelector('figure');
+		if (frame) frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+	}
+	function toggleMovie() {
+		const video = dialog.querySelector('video');
+		if (video?.paused) void video.play().catch(() => {});
+		else video?.pause();
 	}
 
-	function syncPlayback(clip: Clip, video: HTMLVideoElement) {
-		if (clip.request === front.request) playing = !video.paused;
-	}
-
-	function handleMediaError(clip: Clip) {
-		if (pending?.request === clip.request) {
-			pending = null;
-		} else if (pending || clip.request !== front.request) {
-			return;
-		}
-		failed = true;
-	}
-
-	function togglePlayback() {
-		const video = currentVideo();
-		if (video.paused) void play(video);
-		else video.pause();
+	let film = $state<Demo | 'intro' | null>(null);
+	async function openFilm(value: Demo | 'intro') {
+		zoomed = false;
+		film = value;
+		await tick();
+		dialog.showModal();
+		if (value !== 'intro' && matchMedia('(max-width:680px) and (orientation:portrait)').matches)
+			await zoom(true);
+		void dialog
+			.querySelector('video')
+			?.play()
+			.catch(() => {});
 	}
 </script>
 
 <svelte:head>
-	<title>wi-notch — A desktop notch for Windows 11</title>
-	<meta
-		name="description"
-		content="Explore wi-notch, a Windows 11 desktop overlay for media, notifications, prayer times, and Pomodoro. Watch the demos and download the portable app."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
 	<link rel="canonical" href="https://siabulhassan.com/wi-notch/" />
-	<meta name="theme-color" content="#0e1420" />
-	<meta property="og:title" content="wi-notch — A desktop notch for Windows 11" />
-	<meta
-		property="og:description"
-		content="Watch wi-notch in action and download the portable app for Windows 11."
-	/>
+	<meta name="theme-color" content="#fafaff" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<meta property="og:url" content="https://siabulhassan.com/wi-notch/" />
-	<meta property="og:image" content="https://siabulhassan.com/wi-notch/page-navigation.webp" />
-	<meta
-		property="og:image:alt"
-		content="The wi-notch music view with album art and playback controls."
-	/>
+	<meta property="og:image" content="https://siabulhassan.com/wi-notch/intro/poster.webp" />
+	<meta property="og:image:alt" content="WiNotch expanded at the top of the desktop" />
 </svelte:head>
 
-<div class="wi-notch-page">
-	<header class="notch-header wn-width">
-		<a class="notch-brand" href={resolve('/wi-notch')}>
-			<span class="notch-mark" aria-hidden="true"><span></span></span>
-			wi-notch
-		</a>
+{#snippet brand()}
+	<a class="brand" href="#top" aria-label="WiNotch home">
+		<svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true"
+			><path fill="currentColor" d="M0 2H38Q35 2 35 6V17Q35 24 28 24H10Q3 24 3 17V6Q3 2 0 2" /><path
+				stroke="#c4b4ff"
+				stroke-linecap="round"
+				stroke-width="2.3"
+				d="M11 12v2m4-5v8m4-11v13m4-9v6m4-4v2"
+			/></svg
+		>WiNotch
+	</a>
+{/snippet}
+
+{#snippet download()}
+	<a class="download" href={release}
+		><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"
+			><path d="M0 0h8.3v8.3H0zM9.7 0H18v8.3H9.7zM0 9.7h8.3V18H0zM9.7 9.7H18V18H9.7z" /></svg
+		>Download for Windows</a
+	>
+{/snippet}
+
+<div class="winotch" id="top">
+	<header>
+		{@render brand()}
+		<nav aria-label="WiNotch">
+			<a href="#demos">Features</a>
+			<a href="#install">Install</a>
+			<a href={repository}>GitHub <span aria-hidden="true">↗</span></a>
+		</nav>
 	</header>
-
-	<main class="wn-width">
-		<section class="notch-hero" aria-labelledby="notch-title">
-			<div>
-				<h1 id="notch-title">wi-notch</h1>
-				<p class="hero-lead">
-					Hover over the clock at the top of your Windows 11 display to open media controls,
-					notifications, prayer times, and a Pomodoro timer.
-				</p>
-				<div class="notch-actions">
-					<a class="download-link" href={release}>
-						<span class="windows-mark" aria-hidden="true"></span> Download for Windows
-					</a>
-					<a class="demo-jump" href="#demos">Explore demos <span aria-hidden="true">↓</span></a>
-				</div>
+	<main>
+		<section class="opening">
+			<h1>WiNotch</h1>
+			<p>
+				A dynamic notch for Windows 11. Hover over the clock to find files, control music and stay
+				focused.
+			</p>
+			<div class="actions">
+				{@render download()}
+				<button class="watch" onclick={() => openFilm('intro')}
+					><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"
+						><circle
+							cx="10"
+							cy="10"
+							r="9"
+							stroke="currentColor"
+							stroke-width="1.5"
+							fill="none"
+						/><path fill="currentColor" d="M8 6L14 10 8 14Z" /></svg
+					>Watch intro <span>0:38</span></button
+				>
 			</div>
-			<div class="hero-capture">
-				<img
-					src={still}
-					alt="wi-notch expanded to show the current song, album art, and playback controls"
-					width="448"
-					height="216"
-				/>
-			</div>
+			<Player clips={desktop} hero suspended={!!film} />
 		</section>
-
-		<section id="demos" class="notch-gallery" aria-labelledby="gallery-title">
-			<h2 id="gallery-title">Demo gallery</h2>
-
-			<div class="gallery-shell">
-				<div class="feature-row">
-					<DemoSelector
-						kind="feature"
-						options={features}
-						active={featureIndex}
-						select={selectFeature}
-					/>
-				</div>
-				<div id="feature-demos" role="tabpanel" aria-labelledby={`feature-${featureIndex}`}>
-					<div class="demo-row">
-						<DemoSelector
-							kind="demo"
-							options={featureDemos.map((demo) => demo.label)}
-							active={demoIndex}
-							select={selectDemo}
-						/>
-					</div>
-					<figure class="notch-player">
-						<div class="player-stage" bind:this={stage}>
-							{#each [outgoing, front, pending].filter((clip) => clip !== null) as clip (clip.request)}
-								{@const isFront = clip.request === front.request}
-								<div
-									class="video-layer"
-									class:waiting={clip.request === pending?.request}
-									class:arriving={isFront && outgoing}
-									onanimationend={() => {
-										if (isFront) outgoing = null;
-									}}
-								>
-									<video
-										src={asset(clip.demo.path)}
-										poster={clip.request === 0 ? still : undefined}
-										data-front={isFront ? '' : undefined}
-										aria-hidden="true"
-										preload="auto"
-										{muted}
-										playsinline
-										loop
-										onloadeddata={(event) => showReadyClip(clip, event.currentTarget)}
-										onplay={(event) => syncPlayback(clip, event.currentTarget)}
-										onpause={(event) => syncPlayback(clip, event.currentTarget)}
-										onerror={() => handleMediaError(clip)}
-									></video>
-								</div>
-							{/each}
-						</div>
-						<figcaption class="player-caption">
-							<div class="clip-description" aria-live="polite" aria-atomic="true">
-								<h3>{selected.label}</h3>
-								<p>{selected.description}</p>
-							</div>
-							<div class="playback">
-								{#if failed}
-									<span role="status">Couldn’t load the recording.</span>
-									<button type="button" onclick={() => selectDemo(demoIndex)}>Retry</button>
-								{:else}
-									<span class="sr-only" role="status">{pending ? 'Loading…' : ''}</span>
-									{#if selected.hasAudio}
-										<button
-											type="button"
-											onclick={() => (muted = !muted)}
-											disabled={pending !== null}
-										>
-											{muted ? 'Unmute' : 'Mute'}
-										</button>
-									{/if}
-									<button type="button" onclick={togglePlayback} disabled={pending !== null}>
-										<span class="playback-icon" class:paused={!playing} aria-hidden="true"></span>
-										{playing ? 'Pause' : 'Play'}
-									</button>
-								{/if}
-							</div>
-						</figcaption>
-					</figure>
-				</div>
-			</div>
-		</section>
-
-		<section class="notch-install" aria-labelledby="install-title">
-			<div class="install-heading">
-				<h2 id="install-title">Install wi-notch</h2>
-				<p>Windows 11 x64 · Portable, unsigned executable</p>
-			</div>
+		<div id="demos">
+			{#each chapters as chapter (chapter.title)}
+				<Chapter {chapter} suspended={!!film} enlarge={openFilm} />
+			{/each}
+		</div>
+		<section id="install">
 			<div>
-				<ol>
-					<li>
-						Download the file ending in <code>-windows-x64.exe</code> from the latest release.
-					</li>
-					<li>Open the downloaded executable to launch wi-notch.</li>
-					<li>Hover over the clock at the top of your display to open the notch.</li>
-				</ol>
-				<div class="install-links">
-					<a href={release}>Latest GitHub release <span aria-hidden="true">↗</span></a>
-					<a href={repository}>Source repository <span aria-hidden="true">↗</span></a>
-				</div>
+				<h2>Get WiNotch</h2>
+				<p>Windows 11 x64 · Portable · Unsigned</p>
+				{@render download()}
 			</div>
+			<ol>
+				<li>
+					Download the file ending in <strong>-windows-x64.exe</strong> from the
+					<a href={release}>latest GitHub release</a>.
+				</li>
+				<li>Move it to a folder you’ll keep, then run the executable.</li>
+				<li>Hover over the clock at the top of your screen. Choose a tool from the dock.</li>
+			</ol>
 		</section>
 	</main>
+	<footer>{@render brand()}<a href={repository}>Source on GitHub ↗</a></footer>
+	<dialog
+		{@attach (node) => {
+			dialog = node;
+		}}
+		aria-label="Video player"
+		onclose={() => (film = null)}
+	>
+		{#if film}
+			{@const intro = film === 'intro'}
+			<div>
+				<span>{film === 'intro' ? 'Introducing WiNotch' : film[1]}</span>
+				{#if !intro}
+					{#if zoomed}<button class="film-action" onclick={toggleMovie}
+							>{paused ? 'Play' : 'Pause'}</button
+						>{/if}
+					<button class="film-action" onclick={() => zoom(!zoomed)}
+						>{zoomed ? 'Fit' : 'Zoom'}</button
+					>
+				{/if}
+				<button aria-label="Close video" onclick={() => dialog.close()}>×</button>
+			</div>
+			<figure class:zoomed>
+				<video
+					onpause={() => (paused = true)}
+					onplay={() => (paused = false)}
+					aria-label={intro ? 'WiNotch introduction' : 'Feature demonstration'}
+					controls={!zoomed}
+					loop={!intro}
+					playsinline
+					muted
+					poster={film === 'intro'
+						? asset('wi-notch/intro/poster.webp')
+						: asset(`wi-notch/posters/${film[0]}.webp`)}
+				>
+					<source
+						type="video/webm"
+						src={film === 'intro'
+							? asset('wi-notch/intro/intro.webm')
+							: asset(`wi-notch/features/${film[0]}.webm`)}
+					/>
+					<source
+						type="video/mp4"
+						src={film === 'intro'
+							? asset('wi-notch/intro/intro.mp4')
+							: asset(`wi-notch/features/${film[0]}.mp4`)}
+					/>
+				</video>
+			</figure>
+		{/if}
+	</dialog>
 </div>

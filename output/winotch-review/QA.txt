@@ -1,0 +1,14 @@
+Persuade Windows 11 users. Check first screen identity, notch, download and film at all widths, feature selection, play/pause, enlargement and return, anchors, release and source links. Screenshot initial, changed and settled states. Verify lazy requests, offscreen pause, loop, reduced motion, keyboard, touch, rapid switches and Escape during playback, no overflow or console errors.
+
+Production results on local Wrangler /wi-notch/
+Chromium, explicit viewports and emulated touch. No page errors or console warnings.
+Width | scrollWidth minus clientWidth (stable desktop gutter) | desktop preview bottom | preview selector bottom | controls past right edge | initial WebM requests
+2560 | -15 | 1020 | 990 | 0 | 2
+1920 | -15 | 968 | 938 | 0 | 1
+1440 | -15 | 863 | 833 | 0 | 1
+1280 | -15 | 770 | 740 | 0 | 1
+1024 | -15 | 748 | 718 | 0 | 1
+768 | -15 | 823 | 793 | 0 | 1
+390 | 0 | 784 | 765 | 0 | 1
+All 72 unique feature selections played. 219 production video/poster decodes, 0 failures. Intro reached 38s. Loop, offscreen pause, keyboard, reduced motion, rapid switching, touch zoom, Fit, Escape and anchors verified. External clicks captured without downloading binaries. GitHub repository and latest release responded 200.
+Pass 1 brought controls into view, restored mobile descriptions and varied chapter composition. Pass 2 grouped phone settings, labeled mobile playback controls and stabilized copy. Follow-up added real zoom, selection underline and improved transition contrast.

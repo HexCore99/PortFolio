@@ -1,173 +1,200 @@
 import type { asset } from '$app/paths';
 
-type DemoPath = Extract<Parameters<typeof asset>[0], `wi-notch/demos/${string}.mp4`>;
-type IdFromPath<Path> = Path extends `wi-notch/demos/${infer Id}.mp4` ? Id : never;
-type DemoId = IdFromPath<DemoPath>;
+type ClipName<Path> = Path extends `wi-notch/features/${infer Name}.webm` ? Name : never;
+export type Demo = readonly [ClipName<Parameters<typeof asset>[0]>, string];
+export type Tool = { name: string; description: string; clips: readonly Demo[] };
+export type Chapter = { title: string; tools: Tool[]; settings?: boolean };
 
-type Demo = {
-	feature: Feature;
-	id: DemoId;
-	label: string;
-	description: string;
-	path: DemoPath;
-	hasAudio: boolean;
-};
+export const desktop: Demo[] = [
+	['playback', 'Music'],
+	['search', 'Search'],
+	['focus', 'Focus'],
+	['daily-usage', 'Screen time']
+];
 
-export const features = [
-	'Overview',
-	'Media & volume',
-	'Notifications',
-	'Pomodoro',
-	'Prayer times'
-] as const;
-type Feature = (typeof features)[number];
-
-const audioDemos: ReadonlySet<DemoId> = new Set([
-	'visualizer-synced',
-	'notification-preview',
-	'notification-sounds',
-	'pomodoro-reminder',
-	'pomodoro-break-progress',
-	'pomodoro-cycle-reset',
-	'prayer-reminders'
-]);
-
-function demo(feature: Feature, id: DemoId, label: string, description: string): Demo {
-	return {
-		feature,
-		id,
-		label,
-		description,
-		path: `wi-notch/demos/${id}.mp4`,
-		hasAudio: audioDemos.has(id)
-	};
-}
-
-export const demos = [
-	demo(
-		'Overview',
-		'page-navigation',
-		'Page navigation',
-		'Switch between the Music, Prayer Times, and Pomodoro views using the arrows on either side of the notch.'
-	),
-	demo(
-		'Overview',
-		'clock-expansion',
-		'Clock expansion',
-		'Hover over the compact clock at the top of the display to open the notch.'
-	),
-	demo(
-		'Overview',
-		'calendar',
-		'Calendar',
-		'Click the date in the notch to open a calendar and browse nearby months.'
-	),
-	demo(
-		'Overview',
-		'minimal-modes',
-		'Minimal modes',
-		'See how the compact notch changes with the different minimal display modes.'
-	),
-	demo(
-		'Media & volume',
-		'music-controls',
-		'Music controls',
-		'See the track, album art and progress, and control playback for a supported Windows media session.'
-	),
-	demo(
-		'Media & volume',
-		'visualizer-loop',
-		'Visualizer',
-		'Watch the animated bars on the compact notch while music plays.'
-	),
-	demo(
-		'Media & volume',
-		'visualizer-synced',
-		'Synced visualizer',
-		'See all five bars respond to audio when Sync visualizer is enabled.'
-	),
-	demo(
-		'Media & volume',
-		'volume-hud',
-		'Volume overlay',
-		'See the volume level and mute state as you adjust system audio.'
-	),
-	demo(
-		'Notifications',
-		'notification-preview',
-		'Notification preview',
-		'See an incoming notification appear in the notch and fade back to the clock.'
-	),
-	demo(
-		'Notifications',
-		'notification-center',
-		'Notification center',
-		'Open the bell to browse notifications, dismiss them individually, or select Clear all.'
-	),
-	demo(
-		'Notifications',
-		'notification-sounds',
-		'Notification sounds',
-		'Toggle alert sounds independently, preview a sound, or choose a custom WAV file.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-timer',
-		'Focus timer',
-		'Start a 25-minute focus session and check the countdown in the notch.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-sessions',
-		'Named sessions',
-		'Choose a named focus session from the Pomodoro menu.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-session-settings',
-		'Session settings',
-		'Manage the names available in the Pomodoro session menu.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-reminder',
-		'End-of-session prompt',
-		'Choose what to start next when a session finishes.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-break-progress',
-		'Break progress',
-		'Follow the progress dots through short breaks between focus sessions.'
-	),
-	demo(
-		'Pomodoro',
-		'pomodoro-cycle-reset',
-		'Cycle reset',
-		'See the focus cycle reset for a long break after the fourth round.'
-	),
-	demo(
-		'Prayer times',
-		'prayer-times',
-		'Prayer schedule',
-		'Check the current prayer period and see the day’s times from Fajr through Isha.'
-	),
-	demo(
-		'Prayer times',
-		'prayer-city-picker',
-		'City picker',
-		'Search for a city to set your local prayer times.'
-	),
-	demo(
-		'Prayer times',
-		'prayer-reminders',
-		'Prayer reminders',
-		'See a prayer reminder appear in the compact notch.'
-	),
-	demo(
-		'Prayer times',
-		'prayer-reminder-settings',
-		'Reminder settings',
-		'Choose a reminder ten minutes before prayer or when the prayer period begins.'
-	)
+export const chapters: Chapter[] = [
+	{
+		title: 'Files within reach.',
+		tools: [
+			{
+				name: 'Universal Search',
+				description: 'Type a few letters to find an app, file or folder. Press Enter to open it.',
+				clips: [
+					['search', 'Search'],
+					['filters', 'Filters'],
+					['favorites', 'Pin a result'],
+					['collections', 'Favorites'],
+					['recent', 'Recent'],
+					['edit-query', 'Edit query'],
+					['launch', 'Launch'],
+					['index', 'Indexing']
+				]
+			},
+			{
+				name: 'File Shelf',
+				description:
+					'Drop files at the top of the screen, switch windows, then drag the whole group into place.',
+				clips: [
+					['file-drop', 'Add files'],
+					['group', 'Copy or move'],
+					['copy-files', 'Transfer'],
+					['multi-select', 'Multi-select'],
+					['remove-file', 'Remove'],
+					['clear-files', 'Clear']
+				]
+			},
+			{
+				name: 'Clipboard history',
+				description:
+					'Find a link you copied earlier, pin a snippet, or pause capture when you need privacy.',
+				clips: [
+					['clipboard-search', 'Find text'],
+					['clipboard-filter', 'Filter'],
+					['clipboard-pin', 'Pin'],
+					['clipboard-scroll', 'Browse'],
+					['clipboard-pause', 'Pause capture'],
+					['clipboard-clear', 'Clear']
+				]
+			}
+		]
+	},
+	{
+		title: 'Time for the task at hand.',
+		tools: [
+			{
+				name: 'Pomodoro',
+				description:
+					'Choose a topic and start a focus timer. Look back at how you spent the past seven days.',
+				clips: [
+					['focus', 'Start'],
+					['sessions', 'Topics'],
+					['resume', 'Resume'],
+					['focus-history', 'History'],
+					['reset', 'Reset']
+				]
+			},
+			{
+				name: 'Calendar & tasks',
+				description: 'Click the date to plan your day and check off tasks as you go.',
+				clips: [
+					['complete-task', 'Complete'],
+					['calendar', 'Browse dates'],
+					['agenda', 'Agenda'],
+					['add-task', 'Add task'],
+					['remove-task', 'Remove']
+				]
+			},
+			{
+				name: 'Prayer times',
+				description: 'Check today’s prayer times on a timeline for your city.',
+				clips: [['prayer', 'Daily timeline']]
+			},
+			{
+				name: 'Screen time',
+				description:
+					'Compare your week with today and see which apps ran in the foreground or background.',
+				clips: [
+					['screen-time', 'Week'],
+					['daily-usage', 'Daily usage'],
+					['clear-usage', 'Clear history']
+				]
+			}
+		]
+	},
+	{
+		title: 'Stay in the flow.',
+		tools: [
+			{
+				name: 'Music controls',
+				description: 'Skip a track or seek along the waveform without opening your player.',
+				clips: [
+					['seek', 'Seek'],
+					['playback', 'Play & pause'],
+					['tracks', 'Skip'],
+					['music-bars', 'Visualizer'],
+					['looping', 'Collapsed'],
+					['visualizer', 'Waveform']
+				]
+			},
+			{
+				name: 'System monitor',
+				description:
+					'Watch live CPU, memory, GPU, disk and network graphs. Sort processes to see what’s busy.',
+				clips: [
+					['performance', 'Live graphs'],
+					['sort', 'Sort'],
+					['close-review', 'Close prompt']
+				]
+			},
+			{
+				name: 'Clock & navigation',
+				description:
+					'Hover over the clock to open the notch. Use the dock or keyboard to change pages, then move away to tuck it back.',
+				clips: [
+					['hover', 'Hover'],
+					['navigation', 'Dock'],
+					['shortcuts', 'Shortcuts'],
+					['idle', 'Auto-hide'],
+					['minimal-strip', 'Minimal'],
+					['caps-popup', 'Caps Lock']
+				]
+			}
+		]
+	},
+	{
+		title: 'Make it yours.',
+		settings: true,
+		tools: [
+			{
+				name: 'Appearance',
+				description:
+					'Float the notch or hang it from the edge. Preview themes, sizes and curves as you adjust them.',
+				clips: [
+					['themes', 'Themes'],
+					['shape', 'Shape'],
+					['floating-gap', 'Gap'],
+					['dimensions', 'Size'],
+					['corners', 'Corners'],
+					['minimal-settings', 'Minimal'],
+					['sync', 'Visualizer sync']
+				]
+			},
+			{
+				name: 'Pages & displays',
+				description: 'Reorder the dock, hide tools and choose a monitor or follow your pointer.',
+				clips: [
+					['page-order', 'Reorder'],
+					['page-toggle', 'Visibility'],
+					['height', 'Height'],
+					['display', 'Monitor'],
+					['timing', 'Hover delay']
+				]
+			},
+			{
+				name: 'Notifications & reminders',
+				description:
+					'Choose which popups appear and set sounds for notifications, focus sessions and prayer times.',
+				clips: [
+					['sounds', 'Sounds'],
+					['popups', 'Popups'],
+					['popup-duration', 'Duration'],
+					['city', 'City'],
+					['reminders', 'Prayer reminders'],
+					['repeat', 'Focus reminders']
+				]
+			},
+			{
+				name: 'Shortcuts & preferences',
+				description:
+					'Assign global keys, set clipboard history limits and choose whether WiNotch starts with Windows.',
+				clips: [
+					['bindings', 'Keys'],
+					['retention', 'Clipboard'],
+					['topics', 'Topics'],
+					['autostart', 'Startup'],
+					['updates', 'Updates']
+				]
+			}
+		]
+	}
 ];
