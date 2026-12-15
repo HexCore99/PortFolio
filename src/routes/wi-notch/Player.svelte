@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { slideSelection } from './selection';
 	import { asset } from '$app/paths';
 	import type { Demo } from './demos';
 
@@ -77,7 +78,7 @@
 	}
 </script>
 
-<div class="player" class:hero class:settings>
+<div class="player" class:hero class:settings class:transfer={clip[0].startsWith('drag-')}>
 	<div class="surface">
 		{#key clip[0]}
 			<video
@@ -143,35 +144,39 @@
 			{#each clips as demo, i (demo[0])}
 				<button
 					aria-pressed={selected === i}
-					onclick={() => {
+					onclick={(event) => {
 						if (i !== selected) {
+							void slideSelection(event.currentTarget);
 							playing = false;
 							failed = false;
 							selected = i;
 						}
 					}}
 				>
-					{#if hero}<svg
-							aria-hidden="true"
-							width="17"
-							height="17"
-							viewBox="0 0 20 20"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.65"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						>
-							<path
-								d={[
-									'M7 15V5L17 3V13M7 15A2.5 2.5 0 1 1 2 15A2.5 2.5 0 1 1 7 15M17 13A2.5 2.5 0 1 1 12 13A2.5 2.5 0 1 1 17 13',
-									'M14 8A6 6 0 1 1 2 8A6 6 0 1 1 14 8M13 13L18 18',
-									'M17 11A7 7 0 1 1 3 11A7 7 0 1 1 17 11M8 1H12M10 11L13 8',
-									'M2 17H18M4 13V9M10 13V3M16 13V6'
-								][i]}
-							/></svg
-						>{/if}
-					{demo[1]}
+					{#if selected === i}<i class="selection" aria-hidden="true"></i>{/if}
+					<span>
+						{#if hero}<svg
+								aria-hidden="true"
+								width="17"
+								height="17"
+								viewBox="0 0 20 20"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.65"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<path
+									d={[
+										'M7 15V5L17 3V13M7 15A2.5 2.5 0 1 1 2 15A2.5 2.5 0 1 1 7 15M17 13A2.5 2.5 0 1 1 12 13A2.5 2.5 0 1 1 17 13',
+										'M14 8A6 6 0 1 1 2 8A6 6 0 1 1 14 8M13 13L18 18',
+										'M17 11A7 7 0 1 1 3 11A7 7 0 1 1 17 11M8 1H12M10 11L13 8',
+										'M2 17H18M4 13V9M10 13V3M16 13V6'
+									][i]}
+								/></svg
+							>{/if}
+						{demo[1]}</span
+					>
 				</button>
 			{/each}
 		</div>

@@ -8,9 +8,11 @@
 
 	const repository = 'https://github.com/HexCore99/wi-notch';
 	const release = repository + '/releases/latest';
-	const title = 'WiNotch — A dynamic notch for Windows 11';
-	const description =
-		'Hover over the clock to find files, control music and start a focus timer. Watch WiNotch in action and download the portable Windows 11 app.';
+	const version = 'v0.9.6';
+	const installer = release + '/download/Winoch-Setup-x64.exe';
+	const portable = repository + `/releases/download/${version}/wi-notch-${version}-windows-x64.exe`;
+	const title = `WiNotch ${version} — A dynamic notch for Windows 11`;
+	const description = `Drag from clipboard history, move files with File Shelf and customize the clock. Download WiNotch ${version} for Windows 11 x64 as an installer or portable app.`;
 	let dialog: HTMLDialogElement;
 	let zoomed = $state(false);
 	let paused = $state(true);
@@ -32,7 +34,11 @@
 		film = value;
 		await tick();
 		dialog.showModal();
-		if (value !== 'intro' && matchMedia('(max-width:680px) and (orientation:portrait)').matches)
+		if (
+			value !== 'intro' &&
+			!value[0].startsWith('drag-') &&
+			matchMedia('(max-width:680px) and (orientation:portrait)').matches
+		)
 			await zoom(true);
 		void dialog
 			.querySelector('video')
@@ -50,7 +56,10 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content="https://siabulhassan.com/wi-notch/" />
 	<meta property="og:image" content="https://siabulhassan.com/wi-notch/intro/poster.webp" />
-	<meta property="og:image:alt" content="WiNotch expanded at the top of the desktop" />
+	<meta
+		property="og:image:alt"
+		content="WiNotch clock with the Ribbon indicator above the WiNotch title"
+	/>
 </svelte:head>
 
 {#snippet brand()}
@@ -66,11 +75,11 @@
 	</a>
 {/snippet}
 
-{#snippet download()}
-	<a class="download" href={release}
+{#snippet download(href: string, label: string)}
+	<a class="download" {href}
 		><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"
 			><path d="M0 0h8.3v8.3H0zM9.7 0H18v8.3H9.7zM0 9.7h8.3V18H0zM9.7 9.7H18V18H9.7z" /></svg
-		>Download for Windows</a
+		>{label}</a
 	>
 {/snippet}
 
@@ -91,7 +100,7 @@
 				focused.
 			</p>
 			<div class="actions">
-				{@render download()}
+				{@render download('#install', 'Download for Windows')}
 				<button class="watch" onclick={() => openFilm('intro')}
 					><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"
 						><circle
@@ -102,7 +111,7 @@
 							stroke-width="1.5"
 							fill="none"
 						/><path fill="currentColor" d="M8 6L14 10 8 14Z" /></svg
-					>Watch intro <span>0:38</span></button
+					>Watch intro <span>0:43</span></button
 				>
 			</div>
 			<Player clips={desktop} hero suspended={!!film} />
@@ -115,16 +124,23 @@
 		<section id="install">
 			<div>
 				<h2>Get WiNotch</h2>
-				<p>Windows 11 x64 · Portable · Unsigned</p>
-				{@render download()}
+				<p>{version} · Windows 11 x64</p>
+				{@render download(installer, 'Download installer')}
+				<p>
+					<a href={portable}>Download portable {version}</a> · <a href={release}>Latest release</a>
+				</p>
+				<p>
+					<a href={repository + '/compare/v0.9.5...' + version}>{version} changelog</a><br />More
+					reliable restarts when switching permissions.
+				</p>
 			</div>
 			<ol>
+				<li>Quit any running copy from the system tray. Both downloads are unsigned.</li>
 				<li>
-					Download the file ending in <strong>-windows-x64.exe</strong> from the
-					<a href={release}>latest GitHub release</a>.
+					Run <strong>Winoch-Setup-x64.exe</strong> and open Winoch from Start. For portable use, save
+					the file in a permanent folder and run it there.
 				</li>
-				<li>Move it to a folder you’ll keep, then run the executable.</li>
-				<li>Hover over the clock at the top of your screen. Choose a tool from the dock.</li>
+				<li>Hover over the clock to open the dock. Check Settings → Update for new versions.</li>
 			</ol>
 		</section>
 	</main>

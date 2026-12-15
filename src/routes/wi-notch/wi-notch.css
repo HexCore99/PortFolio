@@ -148,6 +148,9 @@ html:has(.winotch dialog[open]) {
 		width: 100%;
 		aspect-ratio: 2;
 	}
+	& .transfer video {
+		aspect-ratio: 800/520;
+	}
 	& .settings video {
 		aspect-ratio: 1000/860;
 	}
@@ -213,7 +216,28 @@ html:has(.winotch dialog[open]) {
 		flex-wrap: wrap;
 		margin-top: 14px;
 	}
+	& :is(.choices, .tools) {
+		isolation: isolate;
+	}
+	& .selection {
+		position: absolute;
+		pointer-events: none;
+		transform-origin: left center;
+		z-index: -1;
+	}
+	& .choices .selection {
+		inset: 0;
+		border-radius: inherit;
+		background: #ece9ff;
+	}
+	& .choices button span {
+		display: flex;
+		flex-direction: inherit;
+		align-items: center;
+		gap: inherit;
+	}
 	& .choices button {
+		position: relative;
 		font-weight: 500;
 		padding: 9px 13px;
 		border-radius: 9px;
@@ -225,7 +249,6 @@ html:has(.winotch dialog[open]) {
 		justify-content: center;
 	}
 	& .choices button[aria-pressed='true'] {
-		background: #ece9ff;
 		color: #4832aa;
 	}
 	& .hero .choices {
@@ -244,9 +267,18 @@ html:has(.winotch dialog[open]) {
 		color: white;
 		padding: 10px 16px;
 	}
+	& .hero .choices .selection {
+		background: white;
+	}
+	/* Keep the icon and label legible as the white highlight passes underneath. */
+	& .hero .choices button span {
+		mix-blend-mode: difference;
+	}
+	& :is(.choices, .tools) button:active {
+		transform: none;
+	}
 	& .hero .choices button[aria-pressed='true'] {
-		background: #fff;
-		color: #171821;
+		color: white;
 	}
 	& #demos,
 	& #install {
@@ -293,7 +325,16 @@ html:has(.winotch dialog[open]) {
 		padding: 17px 0;
 		color: var(--sub);
 	}
-	& .tools span {
+	& .tools .selection {
+		height: 2px;
+		border-radius: 2px;
+		background: var(--violet);
+		top: -19px;
+		left: 0;
+		width: 100%;
+	}
+	& .tools .tool-name {
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -313,13 +354,27 @@ html:has(.winotch dialog[open]) {
 		transform: rotate(90deg);
 		opacity: 1;
 	}
+	& .summary {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 380ms var(--ease),
+			opacity 180ms;
+	}
+	& [aria-pressed='true'] .summary {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
 	& small {
-		display: block;
+		overflow: hidden;
 		color: var(--sub);
 		font-size: 16px;
+	}
+	& small span {
+		display: block;
 		margin: 8px 0;
 		min-height: 4.5em;
-		animation: wn-clip-in 0.2s var(--ease);
 	}
 	& .player video {
 		animation: wn-clip-in 0.24s var(--ease);
@@ -411,9 +466,9 @@ html:has(.winotch dialog[open]) {
 	& dialog button {
 		flex-shrink: 0;
 	}
-	& .chapter:nth-child(2) .tools [aria-pressed='true'] span {
-		text-decoration: underline;
-		text-underline-offset: 6px;
+	& .chapter:nth-child(2) .tools .selection {
+		top: auto;
+		bottom: -3px;
 	}
 	& dialog[open] {
 		animation: wn-arrive 0.28s var(--ease);
@@ -446,6 +501,8 @@ html:has(.winotch dialog[open]) {
 		background: #e8eef2;
 	}
 	& .chapter .transport {
+		/* Keep controls above the adjacent demo selector’s stacking context. */
+		z-index: 1;
 		top: calc(100% + 12px);
 		bottom: auto;
 		right: 0;
@@ -472,7 +529,7 @@ html:has(.winotch dialog[open]) {
 	& .chapter:nth-child(2) .tools button {
 		border-color: #c8d0da;
 	}
-	& .chapter:nth-child(2) .choices button[aria-pressed='true'] {
+	& .chapter:nth-child(2) .choices .selection {
 		background: white;
 	}
 	& .preferences {
@@ -492,6 +549,8 @@ html:has(.winotch dialog[open]) {
 		background: white;
 	}
 	& #install a:not(.download) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 		color: white;
 	}
 	& .transport.failed button:first-child {
@@ -502,7 +561,7 @@ html:has(.winotch dialog[open]) {
 	& .choices button:focus-visible {
 		outline-offset: -3px;
 	}
-	& .chapter:has(:focus-visible) :is(video, small),
+	& .chapter:has(:focus-visible) video,
 	& .hero:has(:focus-visible) video {
 		animation: none;
 	}
@@ -529,10 +588,14 @@ html:has(.winotch dialog[open]) {
 			background: #342a68;
 			transform: translateY(-2px);
 		}
-		& .choices button:hover {
+		& .choices button[aria-pressed='false']:hover {
 			background: #e6e5ee;
 		}
-		& .hero .choices button:hover,
+		& .hero .choices button[aria-pressed='false']:hover {
+			color: white;
+			background: #ffffff1a;
+		}
+
 		& .transport button:hover,
 		& dialog button:hover {
 			background: #e7e2ff;
@@ -571,10 +634,10 @@ html:has(.winotch dialog[open]) {
 			border: 0;
 			padding: 5px 0;
 		}
-		& :is(.chapter:nth-child(2), .preferences) .tools span {
+		& :is(.chapter:nth-child(2), .preferences) .tools .tool-name {
 			font-size: 17px;
 		}
-		& :is(.chapter:nth-child(2), .preferences) .tools :is(svg, small) {
+		& :is(.chapter:nth-child(2), .preferences) .tools :is(svg, .summary) {
 			display: none;
 		}
 		& :is(.chapter:nth-child(2), .preferences) .detail {
@@ -606,7 +669,7 @@ html:has(.winotch dialog[open]) {
 			padding: 18px 0;
 			border-top: 1px solid var(--rule);
 		}
-		& .preferences .tools span {
+		& .preferences .tools .tool-name {
 			font-size: 22px;
 		}
 		& .preferences .tools svg {
@@ -657,14 +720,14 @@ html:has(.winotch dialog[open]) {
 			padding: 4px 0;
 			min-height: 42px;
 		}
-		& .tools span {
+		& .tools .tool-name {
 			font-size: 17px;
 			line-height: 1.25;
 		}
 		& .tools svg {
 			display: none;
 		}
-		& .tools small {
+		& .tools .summary {
 			display: none;
 		}
 		& .chapter .player {
@@ -687,9 +750,9 @@ html:has(.winotch dialog[open]) {
 		& .chapter {
 			padding-block: 60px;
 		}
-		& .tools [aria-pressed='true'] span {
-			text-decoration: underline;
-			text-underline-offset: 6px;
+		& .tools .selection {
+			top: auto;
+			bottom: -3px;
 		}
 		& .hero .surface {
 			height: 415px;
@@ -698,7 +761,7 @@ html:has(.winotch dialog[open]) {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 		}
-		& .preferences .tools span {
+		& .preferences .tools .tool-name {
 			font-size: 15px;
 		}
 		& .chapter .tools {
@@ -766,7 +829,7 @@ html:has(.winotch dialog[open]) {
 		& #demos {
 			padding-top: 10px;
 		}
-		& .chapter .surface:not(.settings .surface) video {
+		& .chapter .surface:not(.settings .surface, .transfer .surface) video {
 			width: 134%;
 			margin-left: -17%;
 			border-radius: 0;
@@ -790,7 +853,7 @@ html:has(.winotch dialog[open]) {
 			gap: 6px 16px;
 			column-gap: 14px;
 		}
-		& .tools span {
+		& .tools .tool-name {
 			font-size: 15px;
 		}
 		& #install p,
@@ -833,7 +896,7 @@ html:has(.winotch dialog[open]) {
 			border-top: 1px solid var(--rule);
 			padding-top: 10px;
 		}
-		& .chapter .surface:not(.settings .surface) {
+		& .chapter .surface:not(.settings .surface, .transfer .surface) {
 			border-radius: 12px 12px 0 0;
 		}
 		& .detail {

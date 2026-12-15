@@ -2,7 +2,12 @@ import type { asset } from '$app/paths';
 
 type ClipName<Path> = Path extends `wi-notch/features/${infer Name}.webm` ? Name : never;
 export type Demo = readonly [ClipName<Parameters<typeof asset>[0]>, string];
-export type Tool = { name: string; description: string; clips: readonly Demo[] };
+export type Tool = {
+	name: string;
+	description: string;
+	clips: readonly Demo[];
+	settings?: boolean;
+};
 export type Chapter = { title: string; tools: Tool[]; settings?: boolean };
 
 export const desktop: Demo[] = [
@@ -33,12 +38,13 @@ export const chapters: Chapter[] = [
 			{
 				name: 'File Shelf',
 				description:
-					'Drop files at the top of the screen, switch windows, then drag the whole group into place.',
+					'Group files and folders with Ctrl+click, or click one to narrow the selection. Choose Copy or Move and drag to another window.',
 				clips: [
 					['file-drop', 'Add files'],
 					['group', 'Copy or move'],
 					['copy-files', 'Transfer'],
 					['multi-select', 'Multi-select'],
+					['select-one', 'Select one'],
 					['remove-file', 'Remove'],
 					['clear-files', 'Clear']
 				]
@@ -46,14 +52,29 @@ export const chapters: Chapter[] = [
 			{
 				name: 'Clipboard history',
 				description:
-					'Find a link you copied earlier, pin a snippet, or pause capture when you need privacy.',
+					'Search by keyword or filter by type. Click a card to paste, pin it to keep it after clearing history, or pause capture.',
 				clips: [
-					['clipboard-search', 'Find text'],
+					['clipboard-search', 'Search'],
 					['clipboard-filter', 'Filter'],
 					['clipboard-pin', 'Pin'],
 					['clipboard-scroll', 'Browse'],
 					['clipboard-pause', 'Pause capture'],
 					['clipboard-clear', 'Clear']
+				]
+			},
+			{
+				name: 'Clipboard drag & drop',
+				description:
+					'Drag a card into a compatible app to copy it. Hold Ctrl as you start dragging text or a link to attach a .txt file.',
+				clips: [
+					['drag-text', 'Text'],
+					['drag-image', 'Image'],
+					['drag-link', 'Link'],
+					['drag-files', 'Files'],
+					['drag-folder', 'Folder'],
+					['drag-attach-text', 'Ctrl + text'],
+					['drag-attach-link', 'Ctrl + link'],
+					['drag-cancel', 'Esc to cancel']
 				]
 			}
 		]
@@ -138,6 +159,18 @@ export const chapters: Chapter[] = [
 					['minimal-strip', 'Minimal'],
 					['caps-popup', 'Caps Lock']
 				]
+			},
+			{
+				name: 'Ambient indicators',
+				description:
+					'Ribbon, Glint or Fan moves beside the clock while the notch is collapsed. Choose None in Appearance to turn it off.',
+				clips: [
+					['ribbon', 'Ribbon'],
+					['glint', 'Glint'],
+					['fan', 'Fan'],
+					['reveal', 'Expand'],
+					['return', 'Collapse']
+				]
 			}
 		]
 	},
@@ -151,12 +184,23 @@ export const chapters: Chapter[] = [
 					'Float the notch or hang it from the edge. Preview themes, sizes and curves as you adjust them.',
 				clips: [
 					['themes', 'Themes'],
+					['customize', 'Indicator'],
 					['shape', 'Shape'],
 					['floating-gap', 'Gap'],
 					['dimensions', 'Size'],
 					['corners', 'Corners'],
 					['minimal-settings', 'Minimal'],
 					['sync', 'Visualizer sync']
+				]
+			},
+			{
+				name: 'Theme palettes',
+				settings: false,
+				description:
+					'Preview ten themes in Appearance. See how Light and Ocean carry through search fields, cards and charts.',
+				clips: [
+					['light', 'Light'],
+					['ocean', 'Ocean']
 				]
 			},
 			{
