@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import Player from './Player.svelte';
 	import Chapter from './Chapter.svelte';
 	import { chapters, desktop, type Demo } from './demos';
@@ -8,11 +8,57 @@
 
 	const repository = 'https://github.com/HexCore99/wi-notch';
 	const release = repository + '/releases/latest';
-	const version = 'v0.9.6';
-	const installer = release + '/download/Winoch-Setup-x64.exe';
-	const portable = repository + `/releases/download/${version}/wi-notch-${version}-windows-x64.exe`;
-	const title = `WiNotch ${version} — A dynamic notch for Windows 11`;
-	const description = `Drag from clipboard history, move files with File Shelf and customize the clock. Download WiNotch ${version} for Windows 11 x64 as an installer or portable app.`;
+	let latest = $state<{
+		version: string;
+		installer?: string;
+		portable?: string;
+		changelog: string;
+	}>();
+	const title = $derived(
+		`WiNotch${latest ? ' ' + latest.version : ''} — A dynamic notch for Windows 11`
+	);
+	const description =
+		'Drag from clipboard history, move files with File Shelf and customize the clock. Download WiNotch for Windows 11 x64 as an installer or portable app.';
+
+	async function loadRelease(signal: AbortSignal) {
+		const response = await fetch(
+			'https://api.github.com/repos/HexCore99/wi-notch/releases/latest',
+			{ signal }
+		);
+		if (!response.ok) return;
+		const { tag_name: version, assets, body } = await response.json();
+		if (typeof version !== 'string' || !/^v\d+\.\d+\.\d+$/.test(version) || !Array.isArray(assets))
+			return;
+
+		const downloadRoot = repository + '/releases/download/' + version + '/';
+		function findDownload(pattern: RegExp): string | undefined {
+			return assets.find(
+				({ name, browser_download_url }: { name: string; browser_download_url: string }) =>
+					pattern.test(name) && browser_download_url === downloadRoot + name
+			)?.browser_download_url;
+		}
+
+		const compare = body?.match(
+			/https:\/\/github\.com\/HexCore99\/wi-notch\/compare\/v\d+\.\d+\.\d+\.\.\.v\d+\.\d+\.\d+/
+		)?.[0];
+		latest = {
+			version,
+			installer: findDownload(/setup-x64\.exe$/i),
+			portable: findDownload(/-windows-x64\.exe$/i),
+			changelog: compare?.endsWith('...' + version)
+				? compare
+				: repository + '/releases/tag/' + version
+		};
+	}
+
+	onMount(() => {
+		const controller = new AbortController();
+		void loadRelease(controller.signal).catch(() => {
+			// The static page links to GitHub's latest release when the API is unavailable.
+		});
+		return () => controller.abort();
+	});
+
 	let dialog: HTMLDialogElement;
 	let zoomed = $state(false);
 	let paused = $state(true);
@@ -64,14 +110,7 @@
 
 {#snippet brand()}
 	<a class="brand" href="#top" aria-label="WiNotch home">
-		<svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true"
-			><path fill="currentColor" d="M0 2H38Q35 2 35 6V17Q35 24 28 24H10Q3 24 3 17V6Q3 2 0 2" /><path
-				stroke="#c4b4ff"
-				stroke-linecap="round"
-				stroke-width="2.3"
-				d="M11 12v2m4-5v8m4-11v13m4-9v6m4-4v2"
-			/></svg
-		>WiNotch
+		<img src={asset('wi-notch/wi-notch.svg')} width="34" height="34" alt="" />WiNotch
 	</a>
 {/snippet}
 
@@ -124,21 +163,28 @@
 		<section id="install">
 			<div>
 				<h2>Get WiNotch</h2>
-				<p>{version} · Windows 11 x64</p>
-				{@render download(installer, 'Download installer')}
 				<p>
-					<a href={portable}>Download portable {version}</a> · <a href={release}>Latest release</a>
+					{#if latest}{latest.version} ·
+					{/if}Windows 11 x64
 				</p>
-				<p>
-					<a href={repository + '/compare/v0.9.5...' + version}>{version} changelog</a><br />More
-					reliable restarts when switching permissions.
-				</p>
+				{@render download(
+					latest?.installer ?? release,
+					latest?.installer ? 'Download installer' : 'View downloads on GitHub'
+				)}
+				{#if latest}
+					<p>
+						{#if latest.portable}<a href={latest.portable}>Download portable {latest.version}</a> ·
+						{/if}
+						<a href={release}>Latest release</a>
+					</p>
+					<p><a href={latest.changelog}>{latest.version} changelog</a></p>
+				{/if}
 			</div>
 			<ol>
 				<li>Quit any running copy from the system tray. Both downloads are unsigned.</li>
 				<li>
-					Run <strong>Winoch-Setup-x64.exe</strong> and open Winoch from Start. For portable use, save
-					the file in a permanent folder and run it there.
+					Run the installer and open WiNotch from Start. For portable use, save the file in a
+					permanent folder and run it there.
 				</li>
 				<li>Hover over the clock to open the dock. Check Settings → Update for new versions.</li>
 			</ol>

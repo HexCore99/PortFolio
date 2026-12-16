@@ -786,8 +786,9 @@ html:has(.winotch dialog[open]) {
 			gap: 5px;
 			font-size: 19px;
 		}
-		& .brand svg {
+		& .brand img {
 			width: 30px;
+			height: 30px;
 		}
 
 		& .opening p {

@@ -1,9 +1,12 @@
 <script lang="ts">
 	import './layout.css';
+	import { page } from '$app/state';
 	import { asset } from '$app/paths';
 
 	let { children } = $props();
-	const faviconHref = `${asset('favicon.svg')}?v=2`;
+	const faviconHref = $derived(
+		page.route.id === '/wi-notch' ? asset('wi-notch/wi-notch.svg') : `${asset('favicon.svg')}?v=2`
+	);
 </script>
 
 <svelte:head>
