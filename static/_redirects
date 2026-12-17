@@ -1,0 +1,4 @@
+/wi-notch /hexnotch/ 301
+/wi-notch/ /hexnotch/ 301
+/wi-notch/wi-notch.svg /hexnotch/hexnotch.svg 301
+/wi-notch/* /hexnotch/:splat 301

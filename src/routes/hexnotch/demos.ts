@@ -1,6 +1,6 @@
 import type { asset } from '$app/paths';
 
-type ClipName<Path> = Path extends `wi-notch/features/${infer Name}.webm` ? Name : never;
+type ClipName<Path> = Path extends `hexnotch/features/${infer Name}.webm` ? Name : never;
 export type Demo = readonly [ClipName<Parameters<typeof asset>[0]>, string];
 export type Tool = {
 	name: string;
@@ -230,7 +230,7 @@ export const chapters: Chapter[] = [
 			{
 				name: 'Shortcuts & preferences',
 				description:
-					'Assign global keys, set clipboard history limits and choose whether WiNotch starts with Windows.',
+					'Assign global keys, set clipboard history limits and choose whether HexNotch starts with Windows.',
 				clips: [
 					['bindings', 'Keys'],
 					['retention', 'Clipboard'],

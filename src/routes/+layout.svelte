@@ -5,7 +5,7 @@
 
 	let { children } = $props();
 	const faviconHref = $derived(
-		page.route.id === '/wi-notch' ? asset('wi-notch/wi-notch.svg') : `${asset('favicon.svg')}?v=2`
+		page.route.id === '/hexnotch' ? asset('hexnotch/hexnotch.svg') : `${asset('favicon.svg')}?v=2`
 	);
 </script>
 

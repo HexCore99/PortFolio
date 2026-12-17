@@ -11,7 +11,7 @@
 	import PageMetadata from '#lib/components/PageMetadata.svelte';
 	import { resolve } from '$app/paths';
 	const description =
-		'Siabul Hassan builds practical software across web, desktop, and systems. Explore WiNotch, Taskora, WhoLocks, full-stack applications, and C++ projects.';
+		'Siabul Hassan builds practical software across web, desktop, and systems. Explore HexNotch, Taskora, WhoLocks, full-stack applications, and C++ projects.';
 </script>
 
 <PageMetadata title="Siabul Hassan — Software Engineer" {description} path="/" />
