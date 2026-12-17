@@ -30,11 +30,11 @@ You MUST use this tool whenever writing Svelte code before sending it to the use
 Generates a Svelte Playground link with the provided code.
 After completing the code, ask the user if they want a playground link. Only call this tool after user confirmation and NEVER if code was written to files in their project.
 
-## WiNotch product website
+## HexNotch product website
 
-When working on the WiNotch product website (`/wi-notch/`):
+When working on the HexNotch product website (`/hexnotch/`):
 
 - Read the root `DESIGN.md` before making design or implementation decisions.
 - Follow its visual direction, motion guidelines and video integration requirements.
 - Use browser-based visual verification for significant UI changes.
-- Keep WiNotch-specific changes isolated from the rest of the portfolio.
+- Keep HexNotch-specific changes isolated from the rest of the portfolio.

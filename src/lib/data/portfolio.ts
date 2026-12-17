@@ -25,16 +25,16 @@ export const profile = {
 
 export const projects: Project[] = [
 	{
-		id: 'wi-notch',
-		title: 'WiNotch',
+		id: 'hexnotch',
+		title: 'HexNotch',
 		category: 'Windows 11 · Desktop',
 		summary:
 			'Hover over a notch at the top of your Windows 11 desktop to search files, move them between apps or control music.',
 		detail:
 			'I built the interface in Rust with GPUI. File indexing runs in the background, and Windows media sessions let the notch control the active player.',
 		tags: ['Rust', 'GPUI', 'Windows APIs', 'SQLite'],
-		repositoryUrl: 'https://github.com/HexCore99/wi-notch',
-		releaseUrl: 'https://github.com/HexCore99/wi-notch/releases/latest',
+		repositoryUrl: 'https://github.com/HexCore99/hexnotch',
+		releaseUrl: 'https://github.com/HexCore99/hexnotch/releases/latest',
 		featured: true,
 		visual: 'notch'
 	},

@@ -145,8 +145,8 @@ story = [
     p("<b>Backend and data:</b> Express, Flask, SQLite, MySQL, JWT, TensorFlow/Keras"),
     *section("Selected projects"),
     project(
-        'WiNotch | <link href="https://siabulhassan.com/wi-notch/">Product site</link>',
-        "wi-notch",
+        'HexNotch | <link href="https://siabulhassan.com/hexnotch/">Product site</link>',
+        "hexnotch",
         "Rust / GPUI / Windows APIs / SQLite",
         [
             "Built and shipped a Windows 11 overlay that expands from a clock to show file search, clipboard history, media controls and a drag-and-drop file shelf.",
@@ -204,7 +204,7 @@ text = reader.pages[0].extract_text()
 for required in [
     "Siabul Hassan",
     "3.90",
-    "WiNotch",
+    "HexNotch",
     "Undergraduate Assistant",
     "WhoLocks",
     "Neural Movie Recommender",

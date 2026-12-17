@@ -87,7 +87,7 @@
 				loop
 				playsinline
 				preload="none"
-				poster={asset(`wi-notch/posters/${clip[0]}.webp`)}
+				poster={asset(`hexnotch/posters/${clip[0]}.webp`)}
 				aria-label={clip[1] + ' demonstration'}
 				onplaying={(e) => {
 					if (video === e.currentTarget) playing = true;
@@ -102,9 +102,9 @@
 					}
 				}}
 			>
-				<source src={asset(`wi-notch/features/${clip[0]}.webm`)} type="video/webm" />
+				<source src={asset(`hexnotch/features/${clip[0]}.webm`)} type="video/webm" />
 				<source
-					src={asset(`wi-notch/features/${clip[0]}.mp4`)}
+					src={asset(`hexnotch/features/${clip[0]}.mp4`)}
 					type="video/mp4"
 					onerror={(event) => {
 						if (event.currentTarget.parentElement === video) failed = true;

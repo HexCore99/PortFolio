@@ -37,7 +37,7 @@
 		</ul>
 		{#if project.visual === 'notch'}<a
 				class="button button-primary product"
-				href={resolve('wi-notch/')}>Explore WiNotch <Icon name="arrow" size={18} /></a
+				href={resolve('hexnotch/')}>Explore HexNotch <Icon name="arrow" size={18} /></a
 			>{/if}
 		<div class="project-links">
 			<NeoButton

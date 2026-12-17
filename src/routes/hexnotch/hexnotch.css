@@ -1,16 +1,16 @@
-html:has(.winotch) {
+html:has(.hexnotch) {
 	color-scheme: light;
 	scroll-padding-top: 0;
 	background: #fafaff;
 }
-body:has(.winotch) {
+body:has(.hexnotch) {
 	padding-top: env(safe-area-inset-top, 0px);
 	background: #fafaff;
 }
-html:has(.winotch dialog[open]) {
+html:has(.hexnotch dialog[open]) {
 	overflow: hidden;
 }
-.winotch {
+.hexnotch {
 	--ease: cubic-bezier(0.23, 1, 0.32, 1);
 	--sub: #515263;
 	--violet: #5842bb;
@@ -167,7 +167,7 @@ html:has(.winotch dialog[open]) {
 		border: 10px solid #08080c;
 		border-radius: 30px;
 		height: clamp(385px, 48vh, 540px);
-		background: center/cover url('/wi-notch/alpine.webp');
+		background: center/cover url('/hexnotch/alpine.webp');
 		overflow: hidden;
 	}
 	& .hero video {
@@ -541,7 +541,7 @@ html:has(.winotch dialog[open]) {
 		inset: 0 -50vw;
 		background:
 			linear-gradient(#10102eda, #0c1029de),
-			center 64% / cover url('/wi-notch/alpine.webp');
+			center 64% / cover url('/hexnotch/alpine.webp');
 		z-index: -1;
 	}
 	& #install .download {
@@ -578,7 +578,7 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (hover: hover) and (pointer: fine) {
-	.winotch {
+	.hexnotch {
 		& a:hover,
 		& button:hover {
 			color: var(--violet);
@@ -604,7 +604,7 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (min-width: 941px) {
-	.winotch {
+	.hexnotch {
 		& .chapter:nth-child(2) {
 			grid-template-columns: 58% 38%;
 			padding: 0 0 64px;
@@ -678,12 +678,12 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (min-width: 681px) {
-	.winotch .transport span {
+	.hexnotch .transport span {
 		display: none;
 	}
 }
 @media (min-width: 941px) and (max-height: 830px) {
-	.winotch {
+	.hexnotch {
 		& header {
 			height: 72px;
 		}
@@ -696,7 +696,7 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (max-width: 940px) {
-	.winotch {
+	.hexnotch {
 		--measure: 92%;
 		& #demos,
 		& #install {
@@ -773,7 +773,7 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (max-width: 680px) {
-	.winotch {
+	.hexnotch {
 		& :is(header, footer) {
 			height: 68px;
 			width: 90%;
@@ -914,16 +914,16 @@ html:has(.winotch dialog[open]) {
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	html:has(.winotch) {
+	html:has(.hexnotch) {
 		scroll-behavior: auto;
 	}
-	.winotch * {
+	.hexnotch * {
 		animation: none !important;
 		transition: none !important;
 	}
 }
 @media (max-width: 370px) {
-	.winotch {
+	.hexnotch {
 		& nav {
 			gap: 11px;
 			font-size: 13px;

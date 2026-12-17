@@ -49,7 +49,7 @@
 		if (webStack.includes(skill))
 			links.push(
 				{ title: 'Portfolio', href: '#top' },
-				{ title: 'WiNotch website', href: resolve('wi-notch/') }
+				{ title: 'HexNotch website', href: resolve('hexnotch/') }
 			);
 		return links;
 	}

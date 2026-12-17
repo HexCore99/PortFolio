@@ -4,9 +4,9 @@
 	import Player from './Player.svelte';
 	import Chapter from './Chapter.svelte';
 	import { chapters, desktop, type Demo } from './demos';
-	import './wi-notch.css';
+	import './hexnotch.css';
 
-	const repository = 'https://github.com/HexCore99/wi-notch';
+	const repository = 'https://github.com/HexCore99/hexnotch';
 	const release = repository + '/releases/latest';
 	let latest = $state<{
 		version: string;
@@ -15,14 +15,14 @@
 		changelog: string;
 	}>();
 	const title = $derived(
-		`WiNotch${latest ? ' ' + latest.version : ''} — A dynamic notch for Windows 11`
+		`HexNotch${latest ? ' ' + latest.version : ''} — A dynamic notch for Windows 11`
 	);
 	const description =
-		'Drag from clipboard history, move files with File Shelf and customize the clock. Download WiNotch for Windows 11 x64 as an installer or portable app.';
+		'Drag from clipboard history, move files with File Shelf and customize the clock. Download HexNotch (formerly WiNotch) for Windows 11 x64 as an installer or portable app.';
 
 	async function loadRelease(signal: AbortSignal) {
 		const response = await fetch(
-			'https://api.github.com/repos/HexCore99/wi-notch/releases/latest',
+			'https://api.github.com/repos/HexCore99/hexnotch/releases/latest',
 			{ signal }
 		);
 		if (!response.ok) return;
@@ -39,12 +39,15 @@
 		}
 
 		const compare = body?.match(
-			/https:\/\/github\.com\/HexCore99\/wi-notch\/compare\/v\d+\.\d+\.\d+\.\.\.v\d+\.\d+\.\d+/
+			/https:\/\/github\.com\/HexCore99\/(?:hexnotch|wi-notch)\/compare\/v\d+\.\d+\.\d+\.\.\.v\d+\.\d+\.\d+/
 		)?.[0];
 		latest = {
 			version,
-			installer: findDownload(/setup-x64\.exe$/i),
-			portable: findDownload(/-windows-x64\.exe$/i),
+			installer:
+				findDownload(/^HexNotch-Setup-x64\.exe$/) ?? findDownload(/^WiNotch-Setup-x64\.exe$/),
+			portable:
+				findDownload(/^hexnotch-v.+-windows-x64\.exe$/) ??
+				findDownload(/^wi-notch-v.+-windows-x64\.exe$/),
 			changelog: compare?.endsWith('...' + version)
 				? compare
 				: repository + '/releases/tag/' + version
@@ -96,21 +99,18 @@
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<link rel="canonical" href="https://siabulhassan.com/wi-notch/" />
+	<link rel="canonical" href="https://siabulhassan.com/hexnotch/" />
 	<meta name="theme-color" content="#fafaff" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:url" content="https://siabulhassan.com/wi-notch/" />
-	<meta property="og:image" content="https://siabulhassan.com/wi-notch/intro/poster.webp" />
-	<meta
-		property="og:image:alt"
-		content="WiNotch clock with the Ribbon indicator above the WiNotch title"
-	/>
+	<meta property="og:url" content="https://siabulhassan.com/hexnotch/" />
+	<meta property="og:image" content="https://siabulhassan.com/hexnotch/intro/poster.webp" />
+	<meta property="og:image:alt" content="HexNotch title from the product introduction" />
 </svelte:head>
 
 {#snippet brand()}
-	<a class="brand" href="#top" aria-label="WiNotch home">
-		<img src={asset('wi-notch/wi-notch.svg')} width="34" height="34" alt="" />WiNotch
+	<a class="brand" href="#top" aria-label="HexNotch home">
+		<img src={asset('hexnotch/hexnotch.svg')} width="34" height="34" alt="" />HexNotch
 	</a>
 {/snippet}
 
@@ -122,10 +122,10 @@
 	>
 {/snippet}
 
-<div class="winotch" id="top">
+<div class="hexnotch" id="top">
 	<header>
 		{@render brand()}
-		<nav aria-label="WiNotch">
+		<nav aria-label="HexNotch">
 			<a href="#demos">Features</a>
 			<a href="#install">Install</a>
 			<a href={repository}>GitHub <span aria-hidden="true">↗</span></a>
@@ -133,7 +133,7 @@
 	</header>
 	<main>
 		<section class="opening">
-			<h1>WiNotch</h1>
+			<h1>HexNotch</h1>
 			<p>
 				A dynamic notch for Windows 11. Hover over the clock to find files, control music and stay
 				focused.
@@ -150,7 +150,7 @@
 							stroke-width="1.5"
 							fill="none"
 						/><path fill="currentColor" d="M8 6L14 10 8 14Z" /></svg
-					>Watch intro <span>0:43</span></button
+					>Watch intro <span>1:02</span></button
 				>
 			</div>
 			<Player clips={desktop} hero suspended={!!film} />
@@ -162,7 +162,7 @@
 		</div>
 		<section id="install">
 			<div>
-				<h2>Get WiNotch</h2>
+				<h2>Get HexNotch</h2>
 				<p>
 					{#if latest}{latest.version} ·
 					{/if}Windows 11 x64
@@ -181,12 +181,15 @@
 				{/if}
 			</div>
 			<ol>
-				<li>Quit any running copy from the system tray. Both downloads are unsigned.</li>
 				<li>
-					Run the installer and open WiNotch from Start. For portable use, save the file in a
+					Quit any running copy from the system tray. WiNotch v1.2.0 users can upgrade in place by
+					running the new installer. Both downloads are unsigned.
+				</li>
+				<li>
+					Run the installer and open HexNotch from Start. For portable use, save the file in a
 					permanent folder and run it there.
 				</li>
-				<li>Hover over the clock to open the dock. Check Settings → Update for new versions.</li>
+				<li>Hover over the clock to open the dock. Check Settings → Updates for new versions.</li>
 			</ol>
 		</section>
 	</main>
@@ -201,7 +204,7 @@
 		{#if film}
 			{@const intro = film === 'intro'}
 			<div>
-				<span>{film === 'intro' ? 'Introducing WiNotch' : film[1]}</span>
+				<span>{film === 'intro' ? 'Introducing HexNotch' : film[1]}</span>
 				{#if !intro}
 					{#if zoomed}<button class="film-action" onclick={toggleMovie}
 							>{paused ? 'Play' : 'Pause'}</button
@@ -216,26 +219,26 @@
 				<video
 					onpause={() => (paused = true)}
 					onplay={() => (paused = false)}
-					aria-label={intro ? 'WiNotch introduction' : 'Feature demonstration'}
+					aria-label={intro ? 'HexNotch introduction' : 'Feature demonstration'}
 					controls={!zoomed}
 					loop={!intro}
 					playsinline
 					muted
 					poster={film === 'intro'
-						? asset('wi-notch/intro/poster.webp')
-						: asset(`wi-notch/posters/${film[0]}.webp`)}
+						? asset('hexnotch/intro/poster.webp')
+						: asset(`hexnotch/posters/${film[0]}.webp`)}
 				>
 					<source
 						type="video/webm"
 						src={film === 'intro'
-							? asset('wi-notch/intro/intro.webm')
-							: asset(`wi-notch/features/${film[0]}.webm`)}
+							? asset('hexnotch/intro/intro.webm')
+							: asset(`hexnotch/features/${film[0]}.webm`)}
 					/>
 					<source
 						type="video/mp4"
 						src={film === 'intro'
-							? asset('wi-notch/intro/intro.mp4')
-							: asset(`wi-notch/features/${film[0]}.mp4`)}
+							? asset('hexnotch/intro/intro.mp4')
+							: asset(`hexnotch/features/${film[0]}.mp4`)}
 					/>
 				</video>
 			</figure>

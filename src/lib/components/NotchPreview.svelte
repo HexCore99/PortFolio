@@ -69,11 +69,12 @@
 
 <div class="preview" class:hero class:playing>
 	<a
-		href={resolve('wi-notch/')}
-		aria-label={hero ? 'Explore WiNotch for Windows 11' : 'Open the WiNotch website'}
+		href={resolve('hexnotch/')}
+		aria-label={hero ? 'Explore HexNotch for Windows 11' : 'Open the HexNotch website'}
 	>
 		{#if hero}<span class="bar"
-				><span class="dots" aria-hidden="true"></span>WiNotch<span aria-hidden="true">↗</span></span
+				><span class="dots" aria-hidden="true"></span>HexNotch<span aria-hidden="true">↗</span
+				></span
 			>{/if}
 		<span class="screen" class:shelf={clip === 'copy-files'}>
 			{#key clip}
@@ -84,15 +85,15 @@
 					playsinline
 					preload="none"
 					aria-label={features[selected][1] + ' demo'}
-					poster={asset(`wi-notch/posters/${clip}.webp`)}
+					poster={asset(`hexnotch/posters/${clip}.webp`)}
 				>
-					<source src={asset(`wi-notch/features/${clip}.webm`)} type="video/webm" />
-					<source src={asset(`wi-notch/features/${clip}.mp4`)} type="video/mp4" />
+					<source src={asset(`hexnotch/features/${clip}.webm`)} type="video/webm" />
+					<source src={asset(`hexnotch/features/${clip}.mp4`)} type="video/mp4" />
 				</video>
 			{/key}
 		</span>
 	</a>
-	<div class="controls" role="group" aria-label={hero ? 'WiNotch previews' : 'WiNotch demos'}>
+	<div class="controls" role="group" aria-label={hero ? 'HexNotch previews' : 'HexNotch demos'}>
 		{#each features as demo, i (demo[0])}
 			<button
 				aria-pressed={selected === i}
@@ -106,7 +107,7 @@
 		{/each}
 		<button
 			class="toggle"
-			aria-label={(playing ? 'Pause' : 'Play') + ' WiNotch ' + (hero ? 'preview' : 'demo')}
+			aria-label={(playing ? 'Pause' : 'Play') + ' HexNotch ' + (hero ? 'preview' : 'demo')}
 			onclick={toggle}
 		>
 			<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"
@@ -174,7 +175,7 @@
 		isolation: isolate;
 		background:
 			linear-gradient(#ffffffcc, #ffffff77 60%, transparent 90%),
-			center / cover url('/wi-notch/alpine.webp');
+			center / cover url('/hexnotch/alpine.webp');
 	}
 	.hero .screen:not(.shelf) video {
 		mix-blend-mode: multiply;
