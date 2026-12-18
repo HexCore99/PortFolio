@@ -133,7 +133,7 @@ story = [
     ),
     *section("Education"),
     p("<b>B.Sc. in Computer Science &amp; Engineering</b> | United International University"),
-    p("Aug 2023 - Expected 2028 | 9th Trimester | <b>CGPA:</b> 3.90"),
+    p("Aug 2023 - Expected January-February 2028 | 9th Trimester | <b>CGPA:</b> 3.99/4.00"),
     p("Awarded multiple 25% and 50% scholarships."),
     *section("Experience"),
     p("<b>Undergraduate Assistant</b> | United International University"),
@@ -142,7 +142,7 @@ story = [
     p("<b>Languages:</b> Rust, TypeScript, JavaScript, Python, C, C++, Java"),
     p("<b>Desktop and graphics:</b> GPUI, Tauri 2, raylib"),
     p("<b>Frontend:</b> React, SvelteKit, Next.js, Vite, Tailwind CSS, Zustand, React Router"),
-    p("<b>Backend and data:</b> Express, Flask, SQLite, MySQL, JWT, TensorFlow/Keras"),
+    p("<b>Backend and data:</b> Express.js, Flask, PostgreSQL, MySQL, SQLite, REST APIs, JWT"),
     *section("Selected projects"),
     project(
         'HexNotch | <link href="https://siabulhassan.com/hexnotch/">Product site</link>',
@@ -154,28 +154,28 @@ story = [
         ],
     ),
     project(
-        "Taskora",
-        "Taskora",
-        "Tauri 2 / Rust / React / SQLite / Zustand",
-        ["Built a desktop Kanban app that stores projects, boards and tasks locally in SQLite through a Rust backend."],
-    ),
-    project(
-        "WhoLocks",
-        "wholocks",
-        "Rust / GPUI / Windows",
-        ["Built a utility that identifies processes locking files or folders from File Explorer or the command line."],
-    ),
-    project(
         "QuickJudge",
         "QuickJudge",
         "React / Express / MySQL / JWT",
         ["Developed an online judge with contest submissions, leaderboards and separate student and admin workflows."],
     ),
     project(
-        "Neural Movie Recommender",
-        "neural-movie-recommender",
-        "Python / TensorFlow/Keras / Flask / Next.js",
-        ["Served movie recommendations from a neural collaborative filtering model through Flask and Next.js."],
+        "Taskora",
+        "Taskora",
+        "Tauri 2 / Rust / React / SQLite / Zustand",
+        ["Built a desktop Kanban app that stores projects, boards and tasks locally in SQLite through a Rust backend."],
+    ),
+    project(
+        "Event Ticket Booking Platform",
+        "Event-Ticket-Booking-Platform",
+        "TypeScript / Express.js / PostgreSQL / REST APIs / JWT",
+        ["Implemented event and booking management with JWT authentication, role-based authorization for attendees and organizers, and seat tracking for reservations and cancellations."],
+    ),
+    project(
+        "WhoLocks",
+        "wholocks",
+        "Rust / GPUI / Windows",
+        ["Built a utility that identifies processes locking files or folders from File Explorer or the command line."],
     ),
     project(
         "HexSolve",
@@ -203,16 +203,18 @@ assert len(reader.pages) == 1, f"Expected one page, got {len(reader.pages)}"
 text = reader.pages[0].extract_text()
 for required in [
     "Siabul Hassan",
-    "3.90",
-    "HexNotch",
+    "3.99/4.00",
+    "Expected January-February 2028",
     "Undergraduate Assistant",
-    "WhoLocks",
-    "Neural Movie Recommender",
+    "PostgreSQL",
     "1572-923076",
-    "HexSolve",
     "siabulhassan.com",
 ]:
     assert required in text, required
+project_titles = ["HexNotch", "QuickJudge", "Taskora", "Event Ticket Booking Platform", "WhoLocks", "HexSolve"]
+positions = [text.index(title) for title in project_titles]
+assert positions == sorted(positions), "Unexpected project order"
+assert "Neural Movie Recommender" not in text
 preview = OUTPUT.with_suffix(".png")
 if which("pdftoppm"):
     run(

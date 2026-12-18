@@ -11,4 +11,4 @@ python scripts/build_resume.py
 
 The generator uses Poppler if `pdftoppm` is on your PATH and pypdfium2 otherwise. It validates the one-page PDF and creates both previews from it. Inspect the rendered page, then rebuild the website. The previous `/siabul-hassan-resume.pdf` download receives the same PDF.
 
-Content uses the portfolio's project descriptions and details supplied by Siabul. CGPA is shown as 3.90 without an unconfirmed grading scale. Experience covers the undergraduate assistant role at United International University. Review the trimester and expected graduation date when updating.
+Content uses the portfolio's project descriptions and details supplied by Siabul. The current CGPA is 3.99/4.00, with expected graduation in January-February 2028. Experience covers the undergraduate assistant role at United International University. The selected projects target general software engineering internships and appear in this order: HexNotch, QuickJudge, Taskora, Event Ticket Booking Platform, WhoLocks, and HexSolve. Review the academic details and project links when updating.
