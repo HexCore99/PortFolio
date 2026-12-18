@@ -78,7 +78,13 @@
 	}
 </script>
 
-<div class="player" class:hero class:settings class:transfer={clip[0].startsWith('drag-')}>
+<div
+	class="player"
+	class:hero
+	class:settings={settings || clip[0] === 'flyout-option' || clip[0] === 'flyout-current'}
+	class:flyout={clip[0] === 'flyout-current'}
+	class:transfer={clip[0].startsWith('drag-')}
+>
 	<div class="surface">
 		{#key clip[0]}
 			<video

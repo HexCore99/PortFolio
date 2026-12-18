@@ -17,8 +17,13 @@
 	const title = $derived(
 		`HexNotch${latest ? ' ' + latest.version : ''} — A dynamic notch for Windows 11`
 	);
+	const controlPanelAvailable = $derived.by(() => {
+		if (!latest) return false;
+		const [major, minor] = latest.version.slice(1).split('.').map(Number);
+		return major > 1 || (major === 1 && minor >= 4);
+	});
 	const description =
-		'Drag from clipboard history, move files with File Shelf and customize the clock. Download HexNotch (formerly WiNotch) for Windows 11 x64 as an installer or portable app.';
+		'Adjust system controls, search apps and files, move clipboard items and customize the clock. Download HexNotch (formerly WiNotch) for Windows 11 x64 as an installer or portable app.';
 
 	async function loadRelease(signal: AbortSignal) {
 		const response = await fetch(
@@ -140,8 +145,8 @@
 		<section class="opening">
 			<h1>HexNotch</h1>
 			<p>
-				A dynamic notch for Windows 11. Hover over the clock to find files, control music and stay
-				focused.
+				A dynamic notch for Windows 11. Hover over the clock to find files, adjust system controls
+				and stay focused.
 			</p>
 			<div class="actions">
 				{@render download('#install', 'Download for Windows')}
@@ -155,7 +160,7 @@
 							stroke-width="1.5"
 							fill="none"
 						/><path fill="currentColor" d="M8 6L14 10 8 14Z" /></svg
-					>Watch intro <span>1:02</span></button
+					>Watch intro <span>1:36</span></button
 				>
 			</div>
 			<Player clips={desktop} hero suspended={!!film} />
@@ -183,6 +188,9 @@
 						<a href={release}>Latest release</a>
 					</p>
 					<p><a href={latest.changelog}>{latest.version} changelog</a></p>
+					{#if !controlPanelAvailable}
+						<p>The Control Panel demos preview the upcoming HexNotch 1.4 release.</p>
+					{/if}
 				{/if}
 			</div>
 			<ol>

@@ -151,7 +151,11 @@ html:has(.hexnotch dialog[open]) {
 	& .transfer video {
 		aspect-ratio: 800/520;
 	}
-	& .settings video {
+	& .flyout video {
+		aspect-ratio: 900/1000;
+		object-fit: contain;
+	}
+	& .settings:not(.flyout) video {
 		aspect-ratio: 1000/860;
 	}
 	& .hero {

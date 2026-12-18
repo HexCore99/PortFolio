@@ -29,7 +29,7 @@ export const projects: Project[] = [
 		title: 'HexNotch',
 		category: 'Windows 11 · Desktop',
 		summary:
-			'Hover over a notch at the top of your Windows 11 desktop to search files, move them between apps or control music.',
+			'Hover over a notch at the top of your Windows 11 desktop to search files, move them between apps, adjust system controls or control music.',
 		detail:
 			'I built the interface in Rust with GPUI. File indexing runs in the background, and Windows media sessions let the notch control the active player.',
 		tags: ['Rust', 'GPUI', 'Windows APIs', 'SQLite'],

@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
 	const heroDemos = [
+		['control-volume', 'Control Panel'],
 		['seek', 'Music'],
 		['search', 'Search'],
 		['copy-files', 'File Shelf'],
 		['focus', 'Pomodoro']
 	] as const;
 	const projectDemos = [
+		['control-brightness', 'Quick controls'],
 		['performance', 'Performance'],
 		['clipboard-search', 'Clipboard'],
 		['complete-task', 'Tasks']

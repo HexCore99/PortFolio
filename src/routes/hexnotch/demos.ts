@@ -11,6 +11,7 @@ export type Tool = {
 export type Chapter = { title: string; tools: Tool[]; settings?: boolean };
 
 export const desktop: Demo[] = [
+	['control-volume', 'Control Panel'],
 	['playback', 'Music'],
 	['search', 'Search'],
 	['focus', 'Focus'],
@@ -23,8 +24,11 @@ export const chapters: Chapter[] = [
 		tools: [
 			{
 				name: 'Universal Search',
-				description: 'Type a few letters to find an app, file or folder. Press Enter to open it.',
+				description:
+					'Search apps, files, folders and Windows settings. Open the optional flyout with your search shortcut and use Tab to change filters.',
 				clips: [
+					['flyout-current', 'Flyout Search'],
+					['flyout-option', 'Flyout settings'],
 					['search', 'Search'],
 					['filters', 'Filters'],
 					['favorites', 'Pin a result'],
@@ -126,6 +130,31 @@ export const chapters: Chapter[] = [
 		title: 'Stay in the flow.',
 		tools: [
 			{
+				name: 'Control Panel',
+				description:
+					'Adjust volume and brightness, mute your microphone, switch dark mode, and keep your screen awake. Check power status or turn the screen off. Available in HexNotch 1.4.0 and later.',
+				clips: [
+					['control-panel', 'Overview'],
+					['control-volume', 'Volume'],
+					['control-brightness', 'Brightness'],
+					['control-mic', 'Microphone'],
+					['control-dark', 'Dark mode'],
+					['control-awake', 'Keep awake']
+				]
+			},
+			{
+				name: 'Devices & connections',
+				description:
+					'Choose sound output, microphone and brightness display. Browse Wi-Fi networks and Bluetooth devices from their own pickers.',
+				clips: [
+					['control-output', 'Sound output'],
+					['control-input', 'Microphone'],
+					['control-display', 'Display'],
+					['control-wifi', 'Wi-Fi'],
+					['control-bluetooth', 'Bluetooth']
+				]
+			},
+			{
 				name: 'Music controls',
 				description: 'Skip a track or seek along the waveform without opening your player.',
 				clips: [
@@ -190,6 +219,7 @@ export const chapters: Chapter[] = [
 					['dimensions', 'Size'],
 					['corners', 'Corners'],
 					['minimal-settings', 'Minimal'],
+					['minimal-color', 'Minimal color'],
 					['sync', 'Visualizer sync']
 				]
 			},
