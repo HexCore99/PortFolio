@@ -143,7 +143,7 @@ story = [
     p("<b>Desktop and graphics:</b> GPUI, Tauri 2, raylib"),
     p("<b>Frontend:</b> React, SvelteKit, Next.js, Vite, Tailwind CSS, Zustand, React Router"),
     p("<b>Backend and data:</b> Express.js, Flask, PostgreSQL, MySQL, SQLite, REST APIs, JWT"),
-    *section("Selected projects"),
+    *section("Top projects"),
     project(
         'HexNotch | <link href="https://siabulhassan.com/hexnotch/">Product site</link>',
         "hexnotch",
