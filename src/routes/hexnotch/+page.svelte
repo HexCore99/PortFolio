@@ -160,7 +160,7 @@
 							stroke-width="1.5"
 							fill="none"
 						/><path fill="currentColor" d="M8 6L14 10 8 14Z" /></svg
-					>Watch intro <span>1:36</span></button
+					>Watch intro <span>2:52</span></button
 				>
 			</div>
 			<Player clips={desktop} hero suspended={!!film} />
