@@ -104,13 +104,18 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content="https://siabulhassan.com/hexnotch/" />
-	<meta property="og:image" content="https://siabulhassan.com/hexnotch/intro/poster.webp" />
-	<meta property="og:image:alt" content="HexNotch title from the product introduction" />
+	<meta property="og:image" content="https://siabulhassan.com/hexnotch/social-preview.png" />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="HexNotch winged mascot in a frosted-glass hexagon" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://siabulhassan.com/hexnotch/social-preview.png" />
 </svelte:head>
 
 {#snippet brand()}
 	<a class="brand" href="#top" aria-label="HexNotch home">
-		<img src={asset('hexnotch/hexnotch.svg')} width="34" height="34" alt="" />HexNotch
+		<img src={asset('hexnotch/hexnotch.png')} width="34" height="34" alt="" />HexNotch
 	</a>
 {/snippet}
 

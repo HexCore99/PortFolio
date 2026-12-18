@@ -5,11 +5,15 @@
 
 	let { children } = $props();
 	const faviconHref = $derived(
-		page.route.id === '/hexnotch' ? asset('hexnotch/hexnotch.svg') : `${asset('favicon.svg')}?v=2`
+		page.route.id === '/hexnotch' ? asset('hexnotch/favicon.ico') : `${asset('favicon.svg')}?v=2`
 	);
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/svg+xml" href={faviconHref} />
+	<link
+		rel="icon"
+		type={page.route.id === '/hexnotch' ? 'image/x-icon' : 'image/svg+xml'}
+		href={faviconHref}
+	/>
 </svelte:head>
 {@render children()}
