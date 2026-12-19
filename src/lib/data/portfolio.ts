@@ -211,8 +211,8 @@ export const experience = {
 export const education = {
 	institution: 'United International University',
 	degree: 'B.Sc. in Computer Science & Engineering',
-	dates: 'Aug 2023 — Expected 2028',
-	trimester: '9th Trimester',
+	dates: 'Aug 2023 — Expected January–February 2028',
+	trimester: '10th Trimester',
 	description:
 		'Currently pursuing my undergraduate degree with a focus on software engineering and modern web development.',
 	coursework: ['Data Structures & Algorithms', 'OOP', 'Database Systems', 'Microprocessors'],

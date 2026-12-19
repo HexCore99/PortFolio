@@ -133,7 +133,7 @@ story = [
     ),
     *section("Education"),
     p("<b>B.Sc. in Computer Science &amp; Engineering</b> | United International University"),
-    p("Aug 2023 - Expected January-February 2028 | 9th Trimester | <b>CGPA:</b> 3.99/4.00"),
+    p("Aug 2023 - Expected January-February 2028 | 10th Trimester | <b>CGPA:</b> 3.91/4.00"),
     p("Awarded multiple 25% and 50% scholarships."),
     *section("Experience"),
     p("<b>Undergraduate Assistant</b> | United International University"),
@@ -203,7 +203,8 @@ assert len(reader.pages) == 1, f"Expected one page, got {len(reader.pages)}"
 text = reader.pages[0].extract_text()
 for required in [
     "Siabul Hassan",
-    "3.99/4.00",
+    "3.91/4.00",
+    "10th Trimester",
     "Expected January-February 2028",
     "Undergraduate Assistant",
     "PostgreSQL",
